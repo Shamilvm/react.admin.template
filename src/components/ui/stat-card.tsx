@@ -18,7 +18,8 @@ export interface StatCardProps {
   label: string;
   value: string | number;
   icon?: React.ReactNode;
-  delta?: { value: string; direction: "up" | "down" | "neutral" };
+  /** `favorable` overrides the colour for metrics where lower is better (e.g. bounce rate). */
+  delta?: { value: string; direction: "up" | "down" | "neutral"; favorable?: boolean };
   caption?: string;
   trend?: number[];
   tone?: StatTone;
@@ -29,6 +30,7 @@ function StatCard({ label, value, icon, delta, caption, trend, tone = "primary",
   const palette = TONES[tone];
   const DeltaIcon = delta?.direction === "up" ? ArrowUpRight : delta?.direction === "down" ? ArrowDownRight : Minus;
   const hasTrend = !!trend && trend.length > 1;
+  const favorable = delta?.favorable ?? delta?.direction === "up";
 
   return (
     <div
@@ -62,8 +64,8 @@ function StatCard({ label, value, icon, delta, caption, trend, tone = "primary",
               <span
                 className={cn(
                   "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-semibold tabular-nums",
-                  delta.direction === "up" && "bg-success/10 text-success",
-                  delta.direction === "down" && "bg-destructive/10 text-destructive",
+                  delta.direction !== "neutral" && favorable && "bg-success/10 text-success",
+                  delta.direction !== "neutral" && !favorable && "bg-destructive/10 text-destructive",
                   delta.direction === "neutral" && "bg-muted text-muted-foreground",
                 )}
               >

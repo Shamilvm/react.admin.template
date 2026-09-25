@@ -6,12 +6,12 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatCurrency(value: number, currency = "USD"): string {
+export function formatCurrency(value: number, currency = "USD", fractionDigits = 0): string {
   return new Intl.NumberFormat(getIntlLocale(), {
     style: "currency",
     currency,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
   })
     .formatToParts(value)
     // Some locales (e.g. Arabic) render "US$"; the Latin prefix gets split from "$" in RTL text.

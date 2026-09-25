@@ -5,6 +5,7 @@ import {
 } from "@/lib/mock/products";
 import { fetchOrders, fetchOrder, updateOrderStatus, type Order, type OrdersQuery } from "@/lib/mock/orders";
 import { fetchAnalytics } from "@/lib/mock/analytics";
+import { fetchWebAnalytics } from "@/lib/mock/web-analytics";
 
 export const productKeys = {
   all: ["products"] as const,
@@ -78,6 +79,14 @@ export function useAnalytics() {
   return useQuery({
     queryKey: ["analytics"],
     queryFn: fetchAnalytics,
+    staleTime: 1000 * 60 * 5,
+  });
+}
+
+export function useWebAnalytics() {
+  return useQuery({
+    queryKey: ["web-analytics"],
+    queryFn: fetchWebAnalytics,
     staleTime: 1000 * 60 * 5,
   });
 }

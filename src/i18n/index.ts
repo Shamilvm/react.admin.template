@@ -39,6 +39,9 @@ export function translate(locale: Locale, key: TKey, params?: TParams): string {
     }
     const category = count === 0 && message.zero ? "zero" : rules.select(count);
     message = message[category] ?? message.other;
+    if (typeof params?.count === "number") {
+      params = { ...params, count: new Intl.NumberFormat(LOCALES[locale].intl).format(params.count) };
+    }
   }
 
   if (!params) return message;

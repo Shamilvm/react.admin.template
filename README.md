@@ -32,7 +32,7 @@ A production-grade, fully responsive admin dashboard template built with **React
 ## Features
 
 - **Dashboard** — welcome banner, KPI cards with sparklines, revenue overview, monthly target gauge, orders-by-status donut, traffic sources, sales by region, recent orders, top products, hourly order heatmap, conversion funnel, top performers, activity timeline and upcoming events.
-- **Analytics** — acquisition/retention, growth velocity, traffic channels and device breakdown with range tabs and CSV export.
+- **Analytics** — 8 KPI cards plus 20 widgets: 30-day traffic overview, live real-time visitors, hourly traffic, session duration, channel radar, acquisition/retention, growth velocity, channels and devices, top pages, referrers, countries, browsers/OS, demographics, cohort retention, goals, campaigns (CTR/CPA/ROAS), search keywords, NPS/CSAT and Core Web Vitals. Includes range tabs and CSV export.
 - **Management** — Users, Products and Orders with list, detail and create/edit pages.
 - **Workspace** — Calendar (month view + event form), Messages (chat UI) and Tasks (drag-and-drop Kanban).
 - **Custom Fields** — every common form control (text, number, select, combobox, multi-select, tags, radio/checkbox groups, segmented control, rating, sliders, date/time, file & image upload, OTP, phone, colour picker, password strength…) wired to React Hook Form + Zod with a live JSON preview.
@@ -95,6 +95,7 @@ npm run dev
 src/
 ├── app/                    # Router, providers, auth/role guards, route error boundary
 ├── components/
+│   ├── analytics/          # Analytics widgets (traffic, realtime, cohorts, campaigns, web vitals…)
 │   ├── charts/             # Recharts wrappers: trend, comparison, donut, sparkline, chart card/tooltip
 │   ├── dashboard/          # Dashboard widgets (WidgetCard, WelcomeBanner, GoalCard, heatmap, funnel…)
 │   ├── data-table/         # DataTable, column header menu, filters, toolbar, inline filter row
@@ -109,7 +110,7 @@ src/
 │   └── locales/{en,ar}/    # Namespaced dictionaries
 ├── lib/
 │   ├── api/                # TanStack Query client
-│   ├── mock/               # Mock data + async fetchers (users, products, orders, analytics)
+│   ├── mock/               # Mock data + async fetchers (users, products, orders, analytics, web analytics)
 │   ├── theme/              # Palettes + theme provider
 │   ├── csv.ts              # CSV export helper
 │   └── utils.ts            # cn(), locale-aware formatters (currency, number, compact, date, relative time)
@@ -243,6 +244,31 @@ All widgets live in `src/components/dashboard/` and share the `WidgetCard` shell
 | `UpcomingEventsCard` | Upcoming events with date tiles, relative day and attendees |
 
 Mock data for every widget is in `src/lib/mock/analytics.ts` (stored as keys, ISO dates and raw numbers so it can be localised).
+
+## Analytics widgets
+
+The Analytics page (`/dashboard/analytics`) uses widgets from `src/components/analytics/`, also built on `WidgetCard`. Data comes from `src/lib/mock/web-analytics.ts` via `useWebAnalytics()`.
+
+| Widget | Description |
+| --- | --- |
+| `TrafficOverviewCard` | 30-day chart with metric tabs (visitors, sessions, page views, bounce rate) and totals |
+| `RealtimeCard` | Live active-user count, per-minute bars, top active pages and device split (simulated updates) |
+| `HourlyTrafficCard` | Today vs. yesterday by hour with peak badge |
+| `SessionDurationCard` | Session-length histogram and engaged-session share |
+| `ChannelRadarCard` | Radar comparison of six performance dimensions, this vs. previous period |
+| `TopPagesCard` | Pages with views, unique views, average time and colour-coded bounce rate |
+| `ReferrersCard` | Referring domains with visits, relative bars and change |
+| `CountriesCard` | Visitors by country with localised names (`Intl.DisplayNames`), flags, share and change |
+| `TechnologyCard` | Browser / operating system tabs with share bar |
+| `DemographicsCard` | Gender split and male/female bars per age group |
+| `CohortRetentionCard` | Weekly cohort retention heat grid with week-4 average |
+| `GoalsCard` | Goal completions vs. target, conversion rate and change |
+| `CampaignsCard` | Campaign table with spend, clicks, CTR, conversions, CPA, ROAS and totals |
+| `SearchKeywordsCard` | Organic keywords with clicks, impressions, CTR and position change |
+| `SatisfactionCard` | NPS with promoter/passive/detractor split, trend, CSAT and response count |
+| `WebVitalsCard` | LCP, INP, CLS, FCP and TTFB with status and good / needs-improvement / poor distribution |
+
+`StatCard` deltas accept `favorable` for metrics where a decrease is good (e.g. bounce rate).
 
 ## Data table
 
