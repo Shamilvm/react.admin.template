@@ -1,0 +1,41 @@
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuthStore, type AuthUser } from "@/store/auth.store";
+
+export function AuthGuard({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuthStore();
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return <>{children}</>;
+}
+
+export function GuestGuard({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated } = useAuthStore();
+  const location = useLocation();
+
+  if (isAuthenticated) {
+    const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname;
+    return <Navigate to={from ?? "/dashboard"} replace />;
+  }
+
+  return <>{children}</>;
+}
+
+export function RoleGuard({
+  roles,
+  children,
+}: {
+  roles: AuthUser["role"][];
+  children: React.ReactNode;
+}) {
+  const role = useAuthStore((s) => s.user?.role);
+
+  if (!role || !roles.includes(role)) {
+    return <Navigate to="/403" replace />;
+  }
+
+  return <>{children}</>;
+}

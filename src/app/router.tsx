@@ -1,0 +1,87 @@
+import { lazy, Suspense } from "react";
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import { MainLayout } from "@/components/layout/main-layout";
+import { AuthGuard, GuestGuard, RoleGuard } from "./auth-guard";
+import { RouteError } from "./route-error";
+import { PageSpinner } from "@/components/ui/spinner";
+import type { AuthUser } from "@/store/auth.store";
+
+function page(Component: React.ComponentType, roles?: AuthUser["role"][]) {
+  const element = (
+    <Suspense fallback={<PageSpinner />}>
+      <Component />
+    </Suspense>
+  );
+  return roles ? <RoleGuard roles={roles}>{element}</RoleGuard> : element;
+}
+
+const LoginPage = lazy(() => import("@/pages/login/LoginPage"));
+const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"));
+const AnalyticsPage = lazy(() => import("@/pages/dashboard/AnalyticsPage"));
+const UsersPage = lazy(() => import("@/pages/users/UsersPage"));
+const UserDetailPage = lazy(() => import("@/pages/users/UserDetailPage"));
+const UserFormPage = lazy(() => import("@/pages/users/UserFormPage"));
+const ProductsPage = lazy(() => import("@/pages/products/ProductsPage"));
+const ProductDetailPage = lazy(() => import("@/pages/products/ProductDetailPage"));
+const ProductFormPage = lazy(() => import("@/pages/products/ProductFormPage"));
+const OrdersPage = lazy(() => import("@/pages/orders/OrdersPage"));
+const OrderDetailPage = lazy(() => import("@/pages/orders/OrderDetailPage"));
+const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
+const MessagesPage = lazy(() => import("@/pages/messages/MessagesPage"));
+const TasksPage = lazy(() => import("@/pages/tasks/TasksPage"));
+const CustomFieldsPage = lazy(() => import("@/pages/fields/CustomFieldsPage"));
+const ProfilePage = lazy(() => import("@/pages/settings/ProfilePage"));
+const AppearancePage = lazy(() => import("@/pages/settings/AppearancePage"));
+const NotificationsPage = lazy(() => import("@/pages/settings/NotificationsPage"));
+const BillingPage = lazy(() => import("@/pages/settings/BillingPage"));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const ForbiddenPage = lazy(() => import("@/pages/ForbiddenPage"));
+
+const EDITORS: AuthUser["role"][] = ["admin", "manager"];
+
+export const router = createBrowserRouter([
+  {
+    path: "/login",
+    element: <GuestGuard>{page(LoginPage)}</GuestGuard>,
+    errorElement: <RouteError />,
+  },
+  { path: "/403", element: page(ForbiddenPage), errorElement: <RouteError /> },
+  {
+    path: "/",
+    element: (
+      <AuthGuard>
+        <MainLayout />
+      </AuthGuard>
+    ),
+    errorElement: <RouteError />,
+    children: [
+      {
+        errorElement: <RouteError />,
+        children: [
+          { index: true, element: <Navigate to="/dashboard" replace /> },
+          { path: "dashboard", element: page(DashboardPage) },
+          { path: "dashboard/analytics", element: page(AnalyticsPage) },
+          { path: "users", element: page(UsersPage) },
+          { path: "users/new", element: page(UserFormPage, EDITORS) },
+          { path: "users/:id", element: page(UserDetailPage) },
+          { path: "users/:id/edit", element: page(UserFormPage, EDITORS) },
+          { path: "products", element: page(ProductsPage) },
+          { path: "products/new", element: page(ProductFormPage, EDITORS) },
+          { path: "products/:id", element: page(ProductDetailPage) },
+          { path: "products/:id/edit", element: page(ProductFormPage, EDITORS) },
+          { path: "orders", element: page(OrdersPage) },
+          { path: "orders/:id", element: page(OrderDetailPage) },
+          { path: "calendar", element: page(CalendarPage) },
+          { path: "messages", element: page(MessagesPage) },
+          { path: "tasks", element: page(TasksPage) },
+          { path: "fields", element: page(CustomFieldsPage) },
+          { path: "settings/profile", element: page(ProfilePage) },
+          { path: "settings/appearance", element: page(AppearancePage) },
+          { path: "settings/notifications", element: page(NotificationsPage) },
+          { path: "settings/billing", element: page(BillingPage, ["admin"]) },
+          { path: "*", element: page(NotFoundPage) },
+        ],
+      },
+    ],
+  },
+]);

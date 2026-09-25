@@ -1,0 +1,26 @@
+export const auth = {
+  heroTitle: "Manage everything from one place",
+  heroBody:
+    "A production-grade admin template built with React 18, TypeScript, TanStack Query, Zustand, and shadcn/ui-style components.",
+  statComponents: "Components",
+  statPages: "Pages",
+  statPalettes: "Palettes",
+  title: "Sign in",
+  subtitle: "Welcome back! Enter your credentials to continue.",
+  email: "Email",
+  password: "Password",
+  rememberMe: "Remember me",
+  forgotPassword: "Forgot password?",
+  submit: "Sign in",
+  orContinueWith: "or continue with",
+  demoCredentials: "Demo credentials:",
+  invalidCredentials: "Invalid email or password. Try admin@example.com / admin",
+  resetSentTitle: "Reset link sent",
+  resetSentBody: "If an account exists for that email, you'll receive reset instructions.",
+  socialTitle: "{provider} sign-in",
+  socialBody: "Social login isn't configured in this demo. Use the demo credentials below.",
+  validation: {
+    email: "Enter a valid email",
+    passwordMin: "Password must be at least 4 characters",
+  },
+};

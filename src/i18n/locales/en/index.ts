@@ -1,0 +1,29 @@
+import { common } from "./common";
+import { layout } from "./layout";
+import { table } from "./table";
+import { auth } from "./auth";
+import { errors } from "./errors";
+import { dashboard } from "./dashboard";
+import { analytics } from "./analytics";
+import { users } from "./users";
+import { products } from "./products";
+import { orders } from "./orders";
+import { workspace } from "./workspace";
+import { settings } from "./settings";
+import { fields } from "./fields";
+
+export const en = {
+  common,
+  layout,
+  table,
+  auth,
+  errors,
+  dashboard,
+  analytics,
+  users,
+  products,
+  orders,
+  workspace,
+  settings,
+  fields,
+};

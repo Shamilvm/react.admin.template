@@ -1,0 +1,77 @@
+import {
+  LayoutDashboard, BarChart3, Users, Package, ShoppingCart,
+  CalendarDays, MessageSquare, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
+  type LucideIcon,
+} from "lucide-react";
+import type { TKey } from "@/i18n";
+
+export interface NavItem {
+  labelKey: TKey;
+  to: string;
+  icon: LucideIcon;
+  end?: boolean;
+  badge?: string;
+  keywords?: string[];
+}
+
+export interface NavSection {
+  labelKey: TKey;
+  items: NavItem[];
+}
+
+export const NAV_SECTIONS: NavSection[] = [
+  {
+    labelKey: "layout.nav.sections.overview",
+    items: [
+      { labelKey: "layout.nav.dashboard", to: "/dashboard", icon: LayoutDashboard, end: true, keywords: ["home", "overview"] },
+      { labelKey: "layout.nav.analytics", to: "/dashboard/analytics", icon: BarChart3, keywords: ["reports", "charts"] },
+    ],
+  },
+  {
+    labelKey: "layout.nav.sections.management",
+    items: [
+      { labelKey: "layout.nav.users", to: "/users", icon: Users, keywords: ["members", "team", "people"] },
+      { labelKey: "layout.nav.products", to: "/products", icon: Package, keywords: ["inventory", "catalog"] },
+      { labelKey: "layout.nav.orders", to: "/orders", icon: ShoppingCart, badge: "12", keywords: ["sales", "fulfillment"] },
+    ],
+  },
+  {
+    labelKey: "layout.nav.sections.workspace",
+    items: [
+      { labelKey: "layout.nav.calendar", to: "/calendar", icon: CalendarDays, keywords: ["events", "schedule"] },
+      { labelKey: "layout.nav.messages", to: "/messages", icon: MessageSquare, keywords: ["chat", "inbox"] },
+      { labelKey: "layout.nav.tasks", to: "/tasks", icon: KanbanSquare, keywords: ["kanban", "board", "todo"] },
+    ],
+  },
+  {
+    labelKey: "layout.nav.sections.uiKit",
+    items: [
+      {
+        labelKey: "layout.nav.customFields",
+        to: "/fields",
+        icon: TextCursorInput,
+        keywords: ["form", "inputs", "components", "select", "upload", "date", "slider"],
+      },
+    ],
+  },
+  {
+    labelKey: "layout.nav.sections.settings",
+    items: [
+      { labelKey: "layout.nav.profile", to: "/settings/profile", icon: User, keywords: ["account", "password"] },
+      { labelKey: "layout.nav.appearance", to: "/settings/appearance", icon: Palette, keywords: ["theme", "dark", "palette", "language"] },
+      { labelKey: "layout.nav.notifications", to: "/settings/notifications", icon: Bell, keywords: ["alerts", "email"] },
+      { labelKey: "layout.nav.billing", to: "/settings/billing", icon: CreditCard, keywords: ["plan", "invoice", "subscription"] },
+    ],
+  },
+];
+
+export interface QuickAction {
+  labelKey: TKey;
+  to: string;
+  keywords?: string[];
+}
+
+export const QUICK_ACTIONS: QuickAction[] = [
+  { labelKey: "layout.quickActions.createUser", to: "/users/new", keywords: ["add", "invite"] },
+  { labelKey: "layout.quickActions.createProduct", to: "/products/new", keywords: ["add", "inventory"] },
+];

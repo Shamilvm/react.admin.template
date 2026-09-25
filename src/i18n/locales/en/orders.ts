@@ -1,0 +1,82 @@
+import { plural } from "../../types";
+
+export const orders = {
+  list: {
+    title: "Order Management",
+    description: "Track customer orders, payments, fulfillment stages, and shipments.",
+    search: "Search orders…",
+    count: plural({ one: "{count} order", other: "{count} orders" }),
+    emptyTitle: "No orders yet",
+    emptyBody: "Orders will appear here as customers check out.",
+    customerPlaceholder: "Name or email…",
+  },
+  columns: {
+    order: "Order",
+    customer: "Customer",
+    date: "Date",
+    items: "Items",
+    total: "Total",
+    payment: "Payment",
+    status: "Status",
+    shippingAddress: "Shipping address",
+    actions: "Actions",
+  },
+  payment: {
+    card: "{brand} ending in {last4}",
+  },
+  detail: {
+    back: "Back to Orders",
+    notFoundTitle: "Order Not Found",
+    notFoundBody: "The requested order ID does not exist in the database.",
+    title: "Order {number}",
+    placedOn: "Placed on {date} by {customer}",
+    printInvoice: "Print Invoice",
+    cancelOrder: "Cancel Order",
+    keepOrder: "Keep Order",
+    advance: {
+      pending: "Start Processing",
+      processing: "Mark as Shipped",
+      shipped: "Mark as Delivered",
+    },
+    fulfillment: "Fulfillment",
+    closed: {
+      cancelled:
+        "This order was cancelled on {date}. No further fulfillment actions are available.",
+      refunded: "This order was refunded on {date}. No further fulfillment actions are available.",
+    },
+    steps: {
+      ordered: "Ordered",
+      orderedDesc: "Payment approved",
+      processing: "Processing",
+      processingDesc: "Warehouse picking",
+      shipped: "Shipped",
+      shippedDesc: "Carrier dispatch",
+      delivered: "Delivered",
+      deliveredDesc: "Signed & received",
+    },
+    itemsTitle: "Ordered Items ({count})",
+    itemsTable: {
+      item: "Item",
+      quantity: "Quantity",
+      price: "Price",
+      total: "Total",
+    },
+    sku: "SKU: {sku}",
+    subtotal: "Subtotal",
+    shipping: "Shipping",
+    free: "Free",
+    tax: "Estimated Tax ({rate})",
+    grandTotal: "Grand Total",
+    customerDetails: "Customer Details",
+    paymentMethod: "Payment Method",
+    shippingAddress: "Shipping Address",
+    cancelTitle: "Cancel order {number}?",
+    cancelBody:
+      "The customer will be notified and the payment will be voided. This cannot be undone.",
+  },
+  toast: {
+    statusUpdated: "Status updated",
+    statusUpdatedBody: "Order {number} status changed to {status}.",
+    statusError: "Could not update the order status.",
+  },
+};
