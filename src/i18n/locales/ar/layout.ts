@@ -17,6 +17,8 @@ export const layout: Messages["layout"] = {
     orders: "الطلبات",
     calendar: "التقويم",
     messages: "الرسائل",
+    chat: "المحادثات",
+    mail: "البريد",
     tasks: "المهام",
     customFields: "الحقول المخصصة",
     profile: "الملف الشخصي",

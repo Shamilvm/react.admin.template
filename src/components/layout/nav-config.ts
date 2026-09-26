@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, BarChart3, Users, Package, ShoppingCart,
-  CalendarDays, MessageSquare, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
+  CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
   type LucideIcon,
 } from "lucide-react";
 import type { TKey } from "@/i18n";
@@ -39,7 +39,8 @@ export const NAV_SECTIONS: NavSection[] = [
     labelKey: "layout.nav.sections.workspace",
     items: [
       { labelKey: "layout.nav.calendar", to: "/calendar", icon: CalendarDays, keywords: ["events", "schedule"] },
-      { labelKey: "layout.nav.messages", to: "/messages", icon: MessageSquare, keywords: ["chat", "inbox"] },
+      { labelKey: "layout.nav.chat", to: "/chat", icon: MessageSquare, badge: "7", keywords: ["messages", "conversations", "dm"] },
+      { labelKey: "layout.nav.mail", to: "/mail", icon: Mail, badge: "4", keywords: ["email", "inbox", "compose"] },
       { labelKey: "layout.nav.tasks", to: "/tasks", icon: KanbanSquare, keywords: ["kanban", "board", "todo"] },
     ],
   },

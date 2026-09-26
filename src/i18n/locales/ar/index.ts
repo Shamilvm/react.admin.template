@@ -12,6 +12,8 @@ import { orders } from "./orders";
 import { workspace } from "./workspace";
 import { settings } from "./settings";
 import { fields } from "./fields";
+import { chat } from "./chat";
+import { mail } from "./mail";
 
 export const ar: Messages = {
   common,
@@ -27,4 +29,6 @@ export const ar: Messages = {
   workspace,
   settings,
   fields,
+  chat,
+  mail,
 };

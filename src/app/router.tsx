@@ -27,7 +27,8 @@ const ProductFormPage = lazy(() => import("@/pages/products/ProductFormPage"));
 const OrdersPage = lazy(() => import("@/pages/orders/OrdersPage"));
 const OrderDetailPage = lazy(() => import("@/pages/orders/OrderDetailPage"));
 const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
-const MessagesPage = lazy(() => import("@/pages/messages/MessagesPage"));
+const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
+const MailPage = lazy(() => import("@/pages/mail/MailPage"));
 const TasksPage = lazy(() => import("@/pages/tasks/TasksPage"));
 const CustomFieldsPage = lazy(() => import("@/pages/fields/CustomFieldsPage"));
 const ProfilePage = lazy(() => import("@/pages/settings/ProfilePage"));
@@ -72,7 +73,9 @@ export const router = createBrowserRouter([
           { path: "orders", element: page(OrdersPage) },
           { path: "orders/:id", element: page(OrderDetailPage) },
           { path: "calendar", element: page(CalendarPage) },
-          { path: "messages", element: page(MessagesPage) },
+          { path: "chat", element: page(ChatPage) },
+          { path: "messages", element: <Navigate to="/chat" replace /> },
+          { path: "mail", element: page(MailPage) },
           { path: "tasks", element: page(TasksPage) },
           { path: "fields", element: page(CustomFieldsPage) },
           { path: "settings/profile", element: page(ProfilePage) },

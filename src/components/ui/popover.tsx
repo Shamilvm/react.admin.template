@@ -33,6 +33,7 @@ function Popover({
 }: PopoverProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [pos, setPos] = React.useState<{ top: number; left: number } | null>(null);
+  const posRef = React.useRef(pos);
 
   const place = React.useCallback(() => {
     const anchor = anchorRef.current;
@@ -55,7 +56,10 @@ function Popover({
     const fitsAbove = a.top - GAP - h >= MARGIN;
     const top = fitsBelow || !fitsAbove ? Math.min(a.bottom + GAP, Math.max(MARGIN, vh - h - MARGIN)) : a.top - GAP - h;
 
-    setPos((prev) => (prev && prev.top === top && prev.left === left ? prev : { top, left }));
+    // Compare against a ref: a functional updater rebased across lanes returns a fresh object each render and loops.
+    if (posRef.current && posRef.current.top === top && posRef.current.left === left) return;
+    posRef.current = { top, left };
+    setPos(posRef.current);
   }, [anchorRef, align, matchAnchorWidth]);
 
   // The anchor can move between renders (e.g. a reordered column), so re-measure every render.
@@ -65,6 +69,7 @@ function Popover({
 
   React.useLayoutEffect(() => {
     if (!open) {
+      posRef.current = null;
       setPos(null);
       return;
     }

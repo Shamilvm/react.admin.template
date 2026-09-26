@@ -16,6 +16,8 @@ export const layout = {
     orders: "Orders",
     calendar: "Calendar",
     messages: "Messages",
+    chat: "Chat",
+    mail: "Mail",
     tasks: "Tasks",
     customFields: "Custom Fields",
     profile: "Profile",

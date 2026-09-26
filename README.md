@@ -1,6 +1,6 @@
 # AdminKit — React Admin Template
 
-A production-grade, fully responsive admin dashboard template built with **React 18**, **TypeScript**, **Vite**, **Tailwind CSS**, **TanStack Query/Table**, and **Zustand**. It ships with a bilingual UI (**English** and **Arabic** with full RTL), 19 colour palettes with light/dark modes, an advanced data table, a complete custom-fields UI kit, and a rich analytics dashboard.
+A production-grade, fully responsive admin dashboard template built with **React 18**, **TypeScript**, **Vite**, **Tailwind CSS**, **TanStack Query/Table**, and **Zustand**. It ships with a bilingual UI (**English** and **Arabic** with full RTL), 19 colour palettes with light/dark modes, 14 interface fonts + 10 Arabic fonts with adjustable text size, an advanced data table, a complete custom-fields UI kit, and a rich analytics dashboard.
 
 > All data is mocked in `src/lib/mock/*` behind TanStack Query hooks, so you can swap in a real API without touching the pages.
 
@@ -34,7 +34,19 @@ A production-grade, fully responsive admin dashboard template built with **React
 - **Dashboard** — welcome banner, KPI cards with sparklines, revenue overview, monthly target gauge, orders-by-status donut, traffic sources, sales by region, recent orders, top products, hourly order heatmap, conversion funnel, top performers, activity timeline and upcoming events.
 - **Analytics** — 8 KPI cards plus 20 widgets: 30-day traffic overview, live real-time visitors, hourly traffic, session duration, channel radar, acquisition/retention, growth velocity, channels and devices, top pages, referrers, countries, browsers/OS, demographics, cohort retention, goals, campaigns (CTR/CPA/ROAS), search keywords, NPS/CSAT and Core Web Vitals. Includes range tabs and CSV export.
 - **Management** — Users, Products and Orders with list, detail and create/edit pages.
-- **Workspace** — Calendar (month view + event form), Messages (chat UI) and Tasks (drag-and-drop Kanban).
+- **Workspace** — Calendar (month view + event form), Chat, Mail and Tasks (drag-and-drop Kanban).
+- **Chat** (`/chat`) — three-pane messenger:
+  - Conversation list with pinned/unread/group/archived filters and a new-chat picker.
+  - Grouped bubbles with read ticks, replies, reactions, edits and forwards.
+  - Rich messages: image grid with lightbox, files, voice notes with waveform playback, link previews, contacts, locations, polls and system messages.
+  - Typing indicator with simulated auto-replies, in-thread search, voice/video call screen, emoji picker, attachment menu and voice recording.
+  - Contact/group info panel with shared media and members.
+- **Mail** (`/mail`) — Gmail-style inbox:
+  - Folders, labels, category tabs, search and filter chips.
+  - Bulk selection and actions; snooze, archive, spam, trash, star and labels, with undo.
+  - Threaded reading pane with attachments, calendar invite RSVP and smart replies.
+  - Inline reply and a docked compose window with recipient chips, uploads, scheduled send and draft autosave.
+  - Keyboard shortcuts (`?`).
 - **Custom Fields** — every common form control (text, number, select, combobox, multi-select, tags, radio/checkbox groups, segmented control, rating, sliders, date/time, file & image upload, OTP, phone, colour picker, password strength…) wired to React Hook Form + Zod with a live JSON preview.
 - **Settings** — Profile, Appearance (language, theme mode, palettes), Notifications and Billing.
 - **Advanced data table** — global search, per-column filters (text / multi-select / number range / date range), filter row under the header, faceted toolbar filters, sorting, pinning, reordering, visibility, density, pagination, row selection with bulk actions, CSV export, and persisted per-table preferences.
@@ -95,6 +107,8 @@ npm run dev
 src/
 ├── app/                    # Router, providers, auth/role guards, route error boundary
 ├── components/
+│   ├── chat/               # Chat components (sidebar, bubbles, attachments, voice, composer, emoji picker, info panel…)
+│   ├── mail/               # Mail components (folders, list, reader, compose window, store, shortcuts…)
 │   ├── analytics/          # Analytics widgets (traffic, realtime, cohorts, campaigns, web vitals…)
 │   ├── charts/             # Recharts wrappers: trend, comparison, donut, sparkline, chart card/tooltip
 │   ├── dashboard/          # Dashboard widgets (WidgetCard, WelcomeBanner, GoalCard, heatmap, funnel…)
@@ -114,7 +128,7 @@ src/
 │   ├── theme/              # Palettes + theme provider
 │   ├── csv.ts              # CSV export helper
 │   └── utils.ts            # cn(), locale-aware formatters (currency, number, compact, date, relative time)
-├── pages/                  # Route pages (dashboard, users, products, orders, calendar, messages, tasks, fields, settings, login, errors)
+├── pages/                  # Route pages (dashboard, users, products, orders, calendar, chat, mail, tasks, fields, settings, login, errors)
 ├── store/                  # Zustand stores (auth, ui)
 └── styles/globals.css      # Tailwind layers, CSS variables, palettes, RTL helpers, print styles
 ```
@@ -135,7 +149,7 @@ Routes are defined in `src/app/router.tsx` and lazy-loaded.
 | `/products`, `/products/:id` | Products list / detail | Authenticated |
 | `/products/new`, `/products/:id/edit` | Product form | `admin`, `manager` |
 | `/orders`, `/orders/:id` | Orders list / detail | Authenticated |
-| `/calendar`, `/messages`, `/tasks` | Workspace | Authenticated |
+| `/calendar`, `/chat`, `/mail`, `/tasks` | Workspace (`/messages` redirects to `/chat`) | Authenticated |
 | `/fields` | Custom fields UI kit | Authenticated |
 | `/settings/profile` · `appearance` · `notifications` · `billing` | Settings | Authenticated |
 | `/403` | Forbidden | Public |
@@ -163,7 +177,7 @@ Users switch language from the **navbar language menu**, the **login page**, or 
 
 Messages are split into namespaces under `src/i18n/locales/<locale>/`:
 
-`common` · `layout` · `table` · `auth` · `errors` · `dashboard` · `analytics` · `users` · `products` · `orders` · `workspace` · `settings` · `fields`
+`common` · `layout` · `table` · `auth` · `errors` · `dashboard` · `analytics` · `users` · `products` · `orders` · `workspace` · `settings` · `fields` · `chat` · `mail`
 
 - **English is the source of truth.** Keys are inferred from the English objects, so `t("dashboard.kpis.revenue")` is autocompleted and typo-checked.
 - **Arabic dictionaries are typed** as `Messages["<namespace>"]` — a missing key is a compile error.
@@ -220,7 +234,8 @@ export const users = {
 - **19 palettes** (`src/lib/theme/palettes.ts`): Sapphire Indigo, Ocean Blue, Royal Violet, **Emerald Green (default)**, Midnight Navy, Graphite Gold, Burgundy Wine, Lagoon Teal, Electric Fuchsia, Sunset Coral, Citrus Lime, Blush Rose, Lavender Dream, Mint Frost, Cornflower Blue, Aqua Mist, Onyx Black, Deep Navy, Clean Minimal.
 - **Light / dark mode** (default: light), toggled from the navbar or Settings → Appearance.
 - Colours are HSL CSS variables (`--primary`, `--background`, `--chart-1…8`, `--sidebar-from/to`, …) consumed by Tailwind (`bg-primary`, `text-muted-foreground`, …) and charts.
-- Change the defaults in `src/store/ui.store.ts` (`palette`, `mode`, `locale`) and the `:root` fallback variables in `src/styles/globals.css`.
+- **Typography** (Settings → Appearance): 14 Latin interface fonts (System UI, Inter, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Figtree, Lexend, Nunito, Work Sans, Space Grotesk, IBM Plex Sans, Source Sans 3), 10 Arabic fonts (IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, Noto Kufi Arabic, Readex Pro, Rubik, Changa, Noto Naskh Arabic, Amiri) and 4 text sizes (14–17px, scaling the whole rem-based UI). Fonts are defined in `src/lib/theme/fonts.ts` and loaded from Google Fonts only when selected. `ThemeProvider` sets `--font-latin`, `--font-arabic` and `--app-font-size`; the Arabic font comes first in the stack when the UI is in Arabic.
+- Change the defaults in `src/store/ui.store.ts` (`palette`, `mode`, `font`, `arabicFont`, `fontSize`, `locale`) and the `:root` fallback variables in `src/styles/globals.css`.
 
 ## Dashboard widgets
 
@@ -333,7 +348,7 @@ To use a real backend, replace the mock fetchers with HTTP calls (e.g. `axios`, 
 | Store | Key (localStorage) | Contents |
 | --- | --- | --- |
 | `useAuthStore` | `admin-auth` | User, token, auth flag |
-| `useUIStore` | `admin-ui` | Palette, mode, locale, sidebar collapsed |
+| `useUIStore` | `admin-ui` | Palette, mode, fonts, text size, locale, sidebar collapsed |
 | `usePersistentState` | `table:<storageKey>` | Per-table preferences |
 
 Clear these keys to reset the app to its defaults.

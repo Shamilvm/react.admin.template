@@ -11,6 +11,8 @@ import { orders } from "./orders";
 import { workspace } from "./workspace";
 import { settings } from "./settings";
 import { fields } from "./fields";
+import { chat } from "./chat";
+import { mail } from "./mail";
 
 export const en = {
   common,
@@ -26,4 +28,6 @@ export const en = {
   workspace,
   settings,
   fields,
+  chat,
+  mail,
 };
