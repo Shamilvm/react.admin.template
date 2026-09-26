@@ -83,7 +83,9 @@
 
     --radius: 0.625rem;
 
-    --app-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-latin: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --font-arabic: "IBM Plex Sans Arabic";
+    --app-font-sans: var(--font-latin), var(--font-arabic), "Noto Sans Arabic", system-ui, sans-serif;
     --app-font-size: 15px;
   }
 
@@ -188,7 +190,7 @@
   .numeric { font-variant-numeric: tabular-nums; }
 
   html[lang="ar"] {
-    --app-font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    --app-font-sans: var(--font-arabic), "Noto Sans Arabic", var(--font-latin), Tahoma, system-ui, sans-serif;
   }
   /* Letter-spacing breaks the joins between Arabic letters. */
   html[lang="ar"] [class*="tracking-"] { letter-spacing: 0; }

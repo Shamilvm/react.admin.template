@@ -1,6 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
+import {
+  DEFAULT_ARABIC_FONT,
+  DEFAULT_LATIN_FONT,
+  type ArabicFontId,
+  type FontSizeId,
+  type LatinFontId,
+} from "@/lib/theme/fonts";
 
 export type PaletteId =
   | "ocean-blue" | "royal-violet" | "emerald-green" | "midnight-navy"
@@ -16,6 +23,9 @@ interface UIState {
   mobileNavOpen: boolean;
   palette: PaletteId;
   mode: ColorMode;
+  font: LatinFontId;
+  arabicFont: ArabicFontId;
+  fontSize: FontSizeId;
   locale: Locale;
   commandPaletteOpen: boolean;
   toggleSidebar: () => void;
@@ -24,6 +34,9 @@ interface UIState {
   setPalette: (palette: PaletteId) => void;
   setMode: (mode: ColorMode) => void;
   toggleMode: () => void;
+  setFont: (font: LatinFontId) => void;
+  setArabicFont: (font: ArabicFontId) => void;
+  setFontSize: (size: FontSizeId) => void;
   setLocale: (locale: Locale) => void;
   setCommandPaletteOpen: (open: boolean) => void;
 }
@@ -35,6 +48,9 @@ export const useUIStore = create<UIState>()(
       mobileNavOpen: false,
       palette: "emerald-green",
       mode: "light",
+      font: DEFAULT_LATIN_FONT,
+      arabicFont: DEFAULT_ARABIC_FONT,
+      fontSize: "md",
       locale: DEFAULT_LOCALE,
       commandPaletteOpen: false,
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
@@ -43,6 +59,9 @@ export const useUIStore = create<UIState>()(
       setPalette: (palette) => set({ palette }),
       setMode: (mode) => set({ mode }),
       toggleMode: () => set((s) => ({ mode: s.mode === "dark" ? "light" : "dark" })),
+      setFont: (font) => set({ font }),
+      setArabicFont: (arabicFont) => set({ arabicFont }),
+      setFontSize: (fontSize) => set({ fontSize }),
       setLocale: (locale) => set({ locale }),
       setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
     }),
@@ -52,6 +71,9 @@ export const useUIStore = create<UIState>()(
         sidebarCollapsed: state.sidebarCollapsed,
         palette: state.palette,
         mode: state.mode,
+        font: state.font,
+        arabicFont: state.arabicFont,
+        fontSize: state.fontSize,
         locale: state.locale,
       }),
     },

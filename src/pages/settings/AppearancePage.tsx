@@ -7,6 +7,7 @@ import { useUIStore, PaletteId } from "@/store/ui.store";
 import { PALETTES } from "@/lib/theme/palettes";
 import { useToast } from "@/components/ui/toast";
 import { LOCALES, t as translateNow, useI18n, type Locale } from "@/i18n";
+import { TypographySettings } from "./typography-settings";
 
 const optionClass = (selected: boolean) =>
   `flex items-center gap-3 rounded-lg border p-4 text-start transition-all ${
@@ -190,6 +191,8 @@ export default function AppearancePage() {
           </div>
         </CardContent>
       </Card>
+
+      <TypographySettings />
 
       {/* Live Preview Component Showcase */}
       <Card>

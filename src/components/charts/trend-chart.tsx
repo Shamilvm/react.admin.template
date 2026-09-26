@@ -8,6 +8,7 @@ import {
   CartesianGrid,
   Tooltip,
 } from "recharts";
+import { formatCompact } from "@/lib/utils";
 import { chartAxis, chartGrid, seriesColor } from "./chart-theme";
 import { ChartTooltip } from "./chart-tooltip";
 
@@ -43,7 +44,7 @@ function TrendChart({ data, xKey, series, valueFormatter, height = "100%" }: Tre
         </defs>
         <CartesianGrid {...chartGrid} />
         <XAxis dataKey={xKey} {...chartAxis} />
-        <YAxis {...chartAxis} width={40} />
+        <YAxis {...chartAxis} width={48} tickFormatter={(v: number) => formatCompact(v)} />
         <Tooltip
           content={<ChartTooltip valueFormatter={valueFormatter} />}
           cursor={{ stroke: "hsl(var(--border))", strokeWidth: 1 }}

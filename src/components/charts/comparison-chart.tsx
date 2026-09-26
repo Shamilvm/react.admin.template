@@ -7,6 +7,7 @@ import {
   CartesianGrid,
   Tooltip,
 } from "recharts";
+import { formatCompact } from "@/lib/utils";
 import { chartAxis, chartGrid, barRadius, seriesColor } from "./chart-theme";
 import { ChartTooltip } from "./chart-tooltip";
 
@@ -38,7 +39,7 @@ function ComparisonChart({
       <BarChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: 0 }} barGap={3}>
         <CartesianGrid {...chartGrid} />
         <XAxis dataKey={xKey} {...chartAxis} />
-        <YAxis {...chartAxis} width={40} />
+        <YAxis {...chartAxis} width={48} tickFormatter={(v: number) => formatCompact(v)} />
         <Tooltip
           content={<ChartTooltip valueFormatter={valueFormatter} />}
           cursor={{ fill: "hsl(var(--muted))" }}
