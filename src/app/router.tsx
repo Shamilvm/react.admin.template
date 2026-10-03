@@ -59,6 +59,11 @@ const ProfileTimelinePage = lazy(() => import("@/pages/utility/ProfileTimelinePa
 const ServerErrorPage = lazy(() => import("@/pages/utility/ServerErrorPage"));
 const MaintenancePage = lazy(() => import("@/pages/utility/MaintenancePage"));
 const ComingSoonPage = lazy(() => import("@/pages/utility/ComingSoonPage"));
+const ElementsPage = lazy(() => import("@/pages/ui-kit/ElementsPage"));
+const OverlaysPage = lazy(() => import("@/pages/ui-kit/OverlaysPage"));
+const TablesPage = lazy(() => import("@/pages/ui-kit/TablesPage"));
+const ChartsPage = lazy(() => import("@/pages/ui-kit/ChartsPage"));
+const NavigationPage = lazy(() => import("@/pages/ui-kit/NavigationPage"));
 const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
 const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
 const MailPage = lazy(() => import("@/pages/mail/MailPage"));
@@ -146,6 +151,11 @@ export const router = createBrowserRouter([
           { path: "mail", element: page(MailPage) },
           { path: "tasks", element: page(TasksPage) },
           { path: "fields", element: page(CustomFieldsPage) },
+          { path: "ui/elements", element: page(ElementsPage) },
+          { path: "ui/overlays", element: page(OverlaysPage) },
+          { path: "ui/tables", element: page(TablesPage) },
+          { path: "ui/charts", element: page(ChartsPage) },
+          { path: "ui/navigation", element: page(NavigationPage) },
           { path: "settings/profile", element: page(ProfilePage) },
           { path: "settings/appearance", element: page(AppearancePage) },
           { path: "settings/notifications", element: page(NotificationsPage) },

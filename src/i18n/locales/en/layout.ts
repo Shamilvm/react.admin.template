@@ -58,6 +58,11 @@ export const layout = {
     serverError: "500 page",
     maintenance: "Maintenance",
     comingSoon: "Coming soon",
+    uiElements: "Elements",
+    uiOverlays: "Overlays",
+    uiTables: "Tables",
+    uiCharts: "Charts",
+    uiNavigation: "Navigation & feedback",
     recruitment: "Recruitment",
   },
   quickActions: {

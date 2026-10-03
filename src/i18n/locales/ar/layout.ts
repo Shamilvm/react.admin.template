@@ -59,6 +59,11 @@ export const layout: Messages["layout"] = {
     serverError: "صفحة 500",
     maintenance: "الصيانة",
     comingSoon: "قريبًا",
+    uiElements: "العناصر",
+    uiOverlays: "النوافذ المنبثقة",
+    uiTables: "الجداول",
+    uiCharts: "الرسوم البيانية",
+    uiNavigation: "التنقل والتنبيهات",
     recruitment: "التوظيف",
   },
   quickActions: {

@@ -3,7 +3,7 @@ import {
   CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
   Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target,
   HeartHandshake, Contact, Network, Building2, Clock, Plane, Wallet, BriefcaseBusiness,
-  Inbox, BadgeDollarSign, LifeBuoy, SearchCode, UserRound, FileQuestion, ServerCrash, Construction, Hourglass, LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
+  Shapes, PanelsTopLeft, Table2, ChartPie, ListTree, Inbox, BadgeDollarSign, LifeBuoy, SearchCode, UserRound, FileQuestion, ServerCrash, Construction, Hourglass, LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
   type LucideIcon,
 } from "lucide-react";
 import type { TKey } from "@/i18n";
@@ -107,6 +107,11 @@ export const NAV_SECTIONS: NavSection[] = [
         icon: TextCursorInput,
         keywords: ["form", "inputs", "components", "select", "upload", "date", "slider"],
       },
+      { labelKey: "layout.nav.uiElements", to: "/ui/elements", icon: Shapes, keywords: ["buttons", "badges", "avatars", "alerts", "tooltip", "spinner"] },
+      { labelKey: "layout.nav.uiOverlays", to: "/ui/overlays", icon: PanelsTopLeft, keywords: ["modal", "dialog", "drawer", "offcanvas", "toast", "popover"] },
+      { labelKey: "layout.nav.uiTables", to: "/ui/tables", icon: Table2, keywords: ["table", "grid", "pagination", "datatable"] },
+      { labelKey: "layout.nav.uiCharts", to: "/ui/charts", icon: ChartPie, keywords: ["chart", "graph", "donut", "sparkline"] },
+      { labelKey: "layout.nav.uiNavigation", to: "/ui/navigation", icon: ListTree, keywords: ["tabs", "stepper", "timeline", "accordion", "breadcrumb", "empty state"] },
     ],
   },
   {
