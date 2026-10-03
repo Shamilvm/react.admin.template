@@ -68,7 +68,8 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
       onClick={sortable ? onSort : undefined}
       {...props}
     >
-      <div className="flex items-center gap-1">
+      {/* inline-flex so the cell's text-align (e.g. text-end) still positions the label */}
+      <div className="inline-flex items-center gap-1">
         {children}
         {sortable && (
           <span className="text-[10px] opacity-60">
