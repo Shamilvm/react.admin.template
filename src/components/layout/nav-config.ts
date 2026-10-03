@@ -3,7 +3,7 @@ import {
   CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
   Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target,
   HeartHandshake, Contact, Network, Building2, Clock, Plane, Wallet, BriefcaseBusiness,
-  Inbox, LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
+  Inbox, BadgeDollarSign, LifeBuoy, SearchCode, UserRound, FileQuestion, ServerCrash, Construction, Hourglass, LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
   type LucideIcon,
 } from "lucide-react";
 import type { TKey } from "@/i18n";
@@ -70,6 +70,19 @@ export const NAV_SECTIONS: NavSection[] = [
       { labelKey: "layout.nav.mail", to: "/mail", icon: Mail, badge: "4", keywords: ["email", "inbox", "compose"] },
       { labelKey: "layout.nav.tasks", to: "/tasks", icon: KanbanSquare, keywords: ["kanban", "board", "todo"] },
       { labelKey: "layout.nav.notificationCenter", to: "/notifications", icon: Inbox, keywords: ["alerts", "inbox", "activity", "mentions"] },
+    ],
+  },
+  {
+    labelKey: "layout.nav.sections.pages",
+    items: [
+      { labelKey: "layout.nav.pricing", to: "/pricing", icon: BadgeDollarSign, keywords: ["plans", "subscription", "upgrade"] },
+      { labelKey: "layout.nav.help", to: "/help", icon: LifeBuoy, keywords: ["faq", "support", "docs", "knowledge base"] },
+      { labelKey: "layout.nav.searchResults", to: "/search?q=alice", icon: SearchCode, keywords: ["find", "results"] },
+      { labelKey: "layout.nav.profileTimeline", to: "/profile", icon: UserRound, keywords: ["me", "activity", "timeline"] },
+      { labelKey: "layout.nav.notFound", to: "/404", icon: FileQuestion, keywords: ["404", "error", "missing"] },
+      { labelKey: "layout.nav.serverError", to: "/500", icon: ServerCrash, keywords: ["500", "error", "crash"] },
+      { labelKey: "layout.nav.maintenance", to: "/maintenance", icon: Construction, keywords: ["downtime", "upgrade"] },
+      { labelKey: "layout.nav.comingSoon", to: "/coming-soon", icon: Hourglass, keywords: ["launch", "countdown"] },
     ],
   },
   {

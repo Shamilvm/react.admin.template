@@ -16,6 +16,7 @@ import { chat } from "./chat";
 import { mail } from "./mail";
 import { finance } from "./finance";
 import { hr } from "./hr";
+import { pages } from "./pages";
 
 export const ar: Messages = {
   common,
@@ -35,4 +36,5 @@ export const ar: Messages = {
   mail,
   finance,
   hr,
+  pages,
 };

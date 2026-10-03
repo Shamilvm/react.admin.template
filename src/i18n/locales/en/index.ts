@@ -15,6 +15,7 @@ import { chat } from "./chat";
 import { mail } from "./mail";
 import { finance } from "./finance";
 import { hr } from "./hr";
+import { pages } from "./pages";
 
 export const en = {
   common,
@@ -34,4 +35,5 @@ export const en = {
   mail,
   finance,
   hr,
+  pages,
 };

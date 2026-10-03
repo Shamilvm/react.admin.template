@@ -52,6 +52,13 @@ const PayrollPage = lazy(() => import("@/pages/hr/PayrollPage"));
 const PayslipPage = lazy(() => import("@/pages/hr/PayslipPage"));
 const RecruitmentPage = lazy(() => import("@/pages/hr/RecruitmentPage"));
 const NotificationCenterPage = lazy(() => import("@/pages/notifications/NotificationCenterPage"));
+const PricingPage = lazy(() => import("@/pages/utility/PricingPage"));
+const HelpCenterPage = lazy(() => import("@/pages/utility/HelpCenterPage"));
+const SearchResultsPage = lazy(() => import("@/pages/utility/SearchResultsPage"));
+const ProfileTimelinePage = lazy(() => import("@/pages/utility/ProfileTimelinePage"));
+const ServerErrorPage = lazy(() => import("@/pages/utility/ServerErrorPage"));
+const MaintenancePage = lazy(() => import("@/pages/utility/MaintenancePage"));
+const ComingSoonPage = lazy(() => import("@/pages/utility/ComingSoonPage"));
 const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
 const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
 const MailPage = lazy(() => import("@/pages/mail/MailPage"));
@@ -81,6 +88,9 @@ export const router = createBrowserRouter([
   { path: "/verify-email", element: page(VerifyEmailPage), errorElement: <RouteError /> },
   { path: "/email-verified", element: page(EmailVerifiedPage), errorElement: <RouteError /> },
   { path: "/lock-screen", element: page(LockScreenPage), errorElement: <RouteError /> },
+  { path: "/500", element: page(ServerErrorPage), errorElement: <RouteError /> },
+  { path: "/maintenance", element: page(MaintenancePage), errorElement: <RouteError /> },
+  { path: "/coming-soon", element: page(ComingSoonPage), errorElement: <RouteError /> },
   {
     path: "/",
     element: (
@@ -125,6 +135,11 @@ export const router = createBrowserRouter([
           { path: "hr/payroll/payslips/:id", element: page(PayslipPage, EDITORS) },
           { path: "hr/recruitment", element: page(RecruitmentPage) },
           { path: "notifications", element: page(NotificationCenterPage) },
+          { path: "pricing", element: page(PricingPage) },
+          { path: "help", element: page(HelpCenterPage) },
+          { path: "search", element: page(SearchResultsPage) },
+          { path: "profile", element: page(ProfileTimelinePage) },
+          { path: "404", element: page(NotFoundPage) },
           { path: "calendar", element: page(CalendarPage) },
           { path: "chat", element: page(ChatPage) },
           { path: "messages", element: <Navigate to="/chat" replace /> },

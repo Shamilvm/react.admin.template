@@ -79,10 +79,21 @@ export function CommandPalette() {
   }, [open]);
 
   const results = React.useMemo(() => {
-    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const q = query.trim();
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return entries;
-    return entries.filter((e) => terms.every((term) => e.haystack.includes(term)));
-  }, [query, entries]);
+    const matches = entries.filter((e) => terms.every((term) => e.haystack.includes(term)));
+    // Always offer a full-text search across records as the last option.
+    const searchAll: PaletteEntry = {
+      id: "search:all",
+      label: t("pages.search.paletteAll", { query: q }),
+      group: t("pages.search.title"),
+      to: `/search?q=${encodeURIComponent(q)}`,
+      icon: <Search />,
+      haystack: "",
+    };
+    return [...matches, searchAll];
+  }, [query, entries, t]);
 
   React.useEffect(() => {
     listRef.current
