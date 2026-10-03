@@ -3,7 +3,7 @@ import {
   CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
   Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target,
   HeartHandshake, Contact, Network, Building2, Clock, Plane, Wallet, BriefcaseBusiness,
-  LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
+  Inbox, LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
   type LucideIcon,
 } from "lucide-react";
 import type { TKey } from "@/i18n";
@@ -69,6 +69,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { labelKey: "layout.nav.chat", to: "/chat", icon: MessageSquare, badge: "7", keywords: ["messages", "conversations", "dm"] },
       { labelKey: "layout.nav.mail", to: "/mail", icon: Mail, badge: "4", keywords: ["email", "inbox", "compose"] },
       { labelKey: "layout.nav.tasks", to: "/tasks", icon: KanbanSquare, keywords: ["kanban", "board", "todo"] },
+      { labelKey: "layout.nav.notificationCenter", to: "/notifications", icon: Inbox, keywords: ["alerts", "inbox", "activity", "mentions"] },
     ],
   },
   {

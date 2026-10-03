@@ -1,60 +1,21 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { Bell, CheckCheck, Package, ShoppingCart, UserPlus, ShieldAlert } from "lucide-react";
+import { Bell, CheckCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn, formatCurrency, formatRelativeTime } from "@/lib/utils";
-import { useT, type TFunction } from "@/i18n";
-
-type NotificationKind = "newOrder" | "newUser" | "lowStock" | "signIn";
-
-interface NotificationItem {
-  id: string;
-  kind: NotificationKind;
-  params: Record<string, string | number>;
-  timestamp: string;
-  to: string;
-  read: boolean;
-}
-
-const KIND_ICONS: Record<NotificationKind, React.ReactNode> = {
-  newOrder: <ShoppingCart />,
-  newUser: <UserPlus />,
-  lowStock: <Package />,
-  signIn: <ShieldAlert />,
-};
-
-function describe(t: TFunction, n: NotificationItem) {
-  const p = n.params;
-  switch (n.kind) {
-    case "newOrder":
-      return {
-        title: t("layout.notifications.items.newOrderTitle", p),
-        body: t("layout.notifications.items.newOrderBody", { ...p, amount: formatCurrency(Number(p.amount)) }),
-      };
-    case "newUser":
-      return { title: t("layout.notifications.items.newUserTitle"), body: t("layout.notifications.items.newUserBody", p) };
-    case "lowStock":
-      return { title: t("layout.notifications.items.lowStockTitle"), body: t("layout.notifications.items.lowStockBody", p) };
-    case "signIn":
-      return { title: t("layout.notifications.items.signInTitle"), body: t("layout.notifications.items.signInBody", p) };
-  }
-}
-
-const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
-
-const INITIAL_NOTIFICATIONS: NotificationItem[] = [
-  { id: "n1", kind: "newOrder", params: { number: 10051, name: "Alice Johnson", amount: 649 }, timestamp: minutesAgo(5), to: "/orders/o1", read: false },
-  { id: "n2", kind: "newUser", params: { name: "Eve Martinez", department: "Engineering" }, timestamp: minutesAgo(25), to: "/users/u5", read: false },
-  { id: "n3", kind: "lowStock", params: { product: "Standing Desk Pro", count: 22 }, timestamp: minutesAgo(240), to: "/products/p5", read: false },
-  { id: "n4", kind: "signIn", params: { device: "Chrome · macOS", location: "San Francisco, CA" }, timestamp: minutesAgo(1440), to: "/settings/profile", read: true },
-];
+import { cn, formatRelativeTime } from "@/lib/utils";
+import { useT } from "@/i18n";
+import { useNotificationsStore } from "@/store/notifications.store";
+import { CATEGORY_TONE, KIND_ICONS, categoryOf, describeNotification } from "./notification-content";
 
 export function NotificationsMenu() {
   const t = useT();
   const [open, setOpen] = React.useState(false);
-  const [items, setItems] = React.useState(INITIAL_NOTIFICATIONS);
+  const items = useNotificationsStore((s) => s.items).slice(0, 6);
+  const allUnread = useNotificationsStore((s) => s.items.filter((n) => !n.read).length);
+  const setRead = useNotificationsStore((s) => s.setRead);
+  const markAllRead = useNotificationsStore((s) => s.markAllRead);
   const ref = React.useRef<HTMLDivElement>(null);
-  const unread = items.filter((n) => !n.read).length;
+  const unread = allUnread;
 
   React.useEffect(() => {
     if (!open) return;
@@ -74,8 +35,7 @@ export function NotificationsMenu() {
     };
   }, [open]);
 
-  const markRead = (id: string) =>
-    setItems((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+  const markRead = (id: string) => setRead(id, true);
 
   return (
     <div ref={ref} className="sm:relative">
@@ -112,7 +72,7 @@ export function NotificationsMenu() {
               variant="ghost"
               size="sm"
               disabled={!unread}
-              onClick={() => setItems((prev) => prev.map((n) => ({ ...n, read: true })))}
+              onClick={() => markAllRead()}
             >
               <CheckCheck className="size-3.5" />
               {t("layout.notifications.markAllRead")}
@@ -120,7 +80,7 @@ export function NotificationsMenu() {
           </div>
           <ul className="scrollbar-slim max-h-[60vh] divide-y overflow-y-auto">
             {items.map((n) => {
-              const { title, body } = describe(t, n);
+              const { title, body } = describeNotification(t, n);
               return (
               <li key={n.id}>
                 <Link
@@ -134,7 +94,7 @@ export function NotificationsMenu() {
                     !n.read && "bg-accent/40",
                   )}
                 >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground [&_svg]:size-4">
+                  <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-full [&_svg]:size-4", CATEGORY_TONE[categoryOf(n)])}>
                     {KIND_ICONS[n.kind]}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -154,11 +114,18 @@ export function NotificationsMenu() {
               );
             })}
           </ul>
-          <div className="border-t p-2">
+          <div className="grid grid-cols-2 gap-1 border-t p-2">
+            <Link
+              to="/notifications"
+              onClick={() => setOpen(false)}
+              className="block rounded-md px-3 py-2 text-center text-xs font-medium text-primary hover:bg-muted"
+            >
+              {t("layout.notifications.viewAll")}
+            </Link>
             <Link
               to="/settings/notifications"
               onClick={() => setOpen(false)}
-              className="block rounded-md px-3 py-2 text-center text-xs font-medium text-primary hover:bg-muted"
+              className="block rounded-md px-3 py-2 text-center text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               {t("layout.notifications.settings")}
             </Link>

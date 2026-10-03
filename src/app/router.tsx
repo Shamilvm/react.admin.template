@@ -51,6 +51,7 @@ const LeavePage = lazy(() => import("@/pages/hr/LeavePage"));
 const PayrollPage = lazy(() => import("@/pages/hr/PayrollPage"));
 const PayslipPage = lazy(() => import("@/pages/hr/PayslipPage"));
 const RecruitmentPage = lazy(() => import("@/pages/hr/RecruitmentPage"));
+const NotificationCenterPage = lazy(() => import("@/pages/notifications/NotificationCenterPage"));
 const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
 const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
 const MailPage = lazy(() => import("@/pages/mail/MailPage"));
@@ -123,6 +124,7 @@ export const router = createBrowserRouter([
           { path: "hr/payroll", element: page(PayrollPage, EDITORS) },
           { path: "hr/payroll/payslips/:id", element: page(PayslipPage, EDITORS) },
           { path: "hr/recruitment", element: page(RecruitmentPage) },
+          { path: "notifications", element: page(NotificationCenterPage) },
           { path: "calendar", element: page(CalendarPage) },
           { path: "chat", element: page(ChatPage) },
           { path: "messages", element: <Navigate to="/chat" replace /> },
