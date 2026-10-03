@@ -3,6 +3,7 @@ import { plural } from "../../types";
 export const layout = {
   nav: {
     sections: {
+      auth: "Authentication",
       overview: "Overview",
       management: "Management",
       workspace: "Workspace",
@@ -39,6 +40,14 @@ export const layout = {
     attendance: "Attendance",
     leave: "Leave",
     payroll: "Payroll",
+    signIn: "Sign in",
+    signUp: "Sign up",
+    forgotPassword: "Forgot password",
+    resetPassword: "Reset password",
+    twoFactor: "Two-step verification",
+    verifyEmail: "Verify email",
+    emailVerified: "Email verified",
+    lockScreen: "Lock screen",
     recruitment: "Recruitment",
   },
   quickActions: {

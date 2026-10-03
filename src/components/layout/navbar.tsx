@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, Settings, Search, LogOut, User, Palette, Languages, Check } from "lucide-react";
+import { Menu, Moon, Sun, Settings, Search, LogOut, User, Palette, Languages, Check, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -153,6 +153,7 @@ function Navbar({ className }: NavbarProps) {
             items={[
               { label: t("layout.navbar.profile"), icon: <User />, onClick: () => navigate("/settings/profile") },
               { label: t("layout.navbar.appearance"), icon: <Palette />, onClick: () => navigate("/settings/appearance") },
+              { label: t("layout.nav.lockScreen"), icon: <Lock />, onClick: () => navigate("/lock-screen") },
               { separator: true },
               {
                 label: t("layout.navbar.signOut"),

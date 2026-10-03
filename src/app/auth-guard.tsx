@@ -16,7 +16,8 @@ export function GuestGuard({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuthStore();
   const location = useLocation();
 
-  if (isAuthenticated) {
+  // `?preview` lets signed-in users view the page (used by the sidebar's Authentication links).
+  if (isAuthenticated && !new URLSearchParams(location.search).has("preview")) {
     const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname;
     return <Navigate to={from ?? "/dashboard"} replace />;
   }

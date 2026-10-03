@@ -3,6 +3,7 @@ import {
   CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
   Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target,
   HeartHandshake, Contact, Network, Building2, Clock, Plane, Wallet, BriefcaseBusiness,
+  LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
   type LucideIcon,
 } from "lucide-react";
 import type { TKey } from "@/i18n";
@@ -68,6 +69,19 @@ export const NAV_SECTIONS: NavSection[] = [
       { labelKey: "layout.nav.chat", to: "/chat", icon: MessageSquare, badge: "7", keywords: ["messages", "conversations", "dm"] },
       { labelKey: "layout.nav.mail", to: "/mail", icon: Mail, badge: "4", keywords: ["email", "inbox", "compose"] },
       { labelKey: "layout.nav.tasks", to: "/tasks", icon: KanbanSquare, keywords: ["kanban", "board", "todo"] },
+    ],
+  },
+  {
+    labelKey: "layout.nav.sections.auth",
+    items: [
+      { labelKey: "layout.nav.signIn", to: "/login?preview", icon: LogIn, keywords: ["login", "auth"] },
+      { labelKey: "layout.nav.signUp", to: "/register", icon: UserPlus, keywords: ["register", "create account", "auth"] },
+      { labelKey: "layout.nav.forgotPassword", to: "/forgot-password", icon: KeyRound, keywords: ["reset", "auth"] },
+      { labelKey: "layout.nav.resetPassword", to: "/reset-password", icon: LockKeyhole, keywords: ["new password", "auth"] },
+      { labelKey: "layout.nav.twoFactor", to: "/two-factor", icon: ShieldCheck, keywords: ["2fa", "otp", "mfa", "auth"] },
+      { labelKey: "layout.nav.verifyEmail", to: "/verify-email", icon: MailOpen, keywords: ["confirm", "auth"] },
+      { labelKey: "layout.nav.emailVerified", to: "/email-verified", icon: MailCheck, keywords: ["success", "auth"] },
+      { labelKey: "layout.nav.lockScreen", to: "/lock-screen", icon: Lock, keywords: ["lock", "idle", "auth"] },
     ],
   },
   {

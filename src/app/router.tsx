@@ -16,6 +16,13 @@ function page(Component: React.ComponentType, roles?: AuthUser["role"][]) {
 }
 
 const LoginPage = lazy(() => import("@/pages/login/LoginPage"));
+const RegisterPage = lazy(() => import("@/pages/auth/RegisterPage"));
+const ForgotPasswordPage = lazy(() => import("@/pages/auth/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("@/pages/auth/ResetPasswordPage"));
+const TwoFactorPage = lazy(() => import("@/pages/auth/TwoFactorPage"));
+const VerifyEmailPage = lazy(() => import("@/pages/auth/VerifyEmailPage"));
+const EmailVerifiedPage = lazy(() => import("@/pages/auth/EmailVerifiedPage"));
+const LockScreenPage = lazy(() => import("@/pages/auth/LockScreenPage"));
 const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"));
 const AnalyticsPage = lazy(() => import("@/pages/dashboard/AnalyticsPage"));
 const UsersPage = lazy(() => import("@/pages/users/UsersPage"));
@@ -65,6 +72,14 @@ export const router = createBrowserRouter([
     errorElement: <RouteError />,
   },
   { path: "/403", element: page(ForbiddenPage), errorElement: <RouteError /> },
+  // Auth screens stay reachable while signed in so they can be previewed from the sidebar.
+  { path: "/register", element: page(RegisterPage), errorElement: <RouteError /> },
+  { path: "/forgot-password", element: page(ForgotPasswordPage), errorElement: <RouteError /> },
+  { path: "/reset-password", element: page(ResetPasswordPage), errorElement: <RouteError /> },
+  { path: "/two-factor", element: page(TwoFactorPage), errorElement: <RouteError /> },
+  { path: "/verify-email", element: page(VerifyEmailPage), errorElement: <RouteError /> },
+  { path: "/email-verified", element: page(EmailVerifiedPage), errorElement: <RouteError /> },
+  { path: "/lock-screen", element: page(LockScreenPage), errorElement: <RouteError /> },
   {
     path: "/",
     element: (

@@ -4,6 +4,7 @@ import { plural } from "../../types";
 export const layout: Messages["layout"] = {
   nav: {
     sections: {
+      auth: "المصادقة",
       overview: "نظرة عامة",
       management: "الإدارة",
       workspace: "مساحة العمل",
@@ -40,6 +41,14 @@ export const layout: Messages["layout"] = {
     attendance: "الحضور",
     leave: "الإجازات",
     payroll: "الرواتب",
+    signIn: "تسجيل الدخول",
+    signUp: "إنشاء حساب",
+    forgotPassword: "نسيت كلمة المرور",
+    resetPassword: "إعادة تعيين كلمة المرور",
+    twoFactor: "التحقق بخطوتين",
+    verifyEmail: "تأكيد البريد",
+    emailVerified: "تم تأكيد البريد",
+    lockScreen: "قفل الشاشة",
     recruitment: "التوظيف",
   },
   quickActions: {
