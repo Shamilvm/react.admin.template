@@ -240,6 +240,61 @@
   button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
 }
 
+/* Org chart connectors: each <li> draws the elbow up to its parent's drop line.
+   Logical properties keep the lines correct in RTL. */
+@layer components {
+  .org-tree ul {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-top: 1.5rem;
+  }
+  .org-tree li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0.5rem 0;
+  }
+  .org-tree li::before,
+  .org-tree li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 1.5rem;
+    border-top: 1px solid hsl(var(--border));
+  }
+  .org-tree li::before { inset-inline-end: 50%; }
+  .org-tree li::after {
+    inset-inline-start: 50%;
+    border-inline-start: 1px solid hsl(var(--border));
+  }
+  .org-tree li:only-child::before,
+  .org-tree li:only-child::after { border-top: 0; }
+  .org-tree li:only-child { padding-top: 0; }
+  .org-tree li:only-child::after { height: 0; }
+  .org-tree li:first-child::before,
+  .org-tree li:last-child::after { border: 0 none; }
+  .org-tree li:last-child::before {
+    border-inline-end: 1px solid hsl(var(--border));
+    border-start-end-radius: 0.5rem;
+  }
+  .org-tree li:first-child::after { border-start-start-radius: 0.5rem; }
+  .org-tree ul ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline-start: 50%;
+    height: 1.5rem;
+    border-inline-start: 1px solid hsl(var(--border));
+  }
+  .org-tree > ul { padding-top: 0; }
+  .org-tree > ul > li { padding-top: 0; }
+  .org-tree > ul > li::before,
+  .org-tree > ul > li::after { display: none; }
+}
+
 @media print {
   [data-sidebar],
   header,

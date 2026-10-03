@@ -34,6 +34,16 @@ const ExpensesPage = lazy(() => import("@/pages/finance/ExpensesPage"));
 const TransactionsPage = lazy(() => import("@/pages/finance/TransactionsPage"));
 const ReportsPage = lazy(() => import("@/pages/finance/ReportsPage"));
 const BudgetsPage = lazy(() => import("@/pages/finance/BudgetsPage"));
+const HrOverviewPage = lazy(() => import("@/pages/hr/HrOverviewPage"));
+const EmployeesPage = lazy(() => import("@/pages/hr/EmployeesPage"));
+const EmployeeProfilePage = lazy(() => import("@/pages/hr/EmployeeProfilePage"));
+const OrgChartPage = lazy(() => import("@/pages/hr/OrgChartPage"));
+const DepartmentsPage = lazy(() => import("@/pages/hr/DepartmentsPage"));
+const AttendancePage = lazy(() => import("@/pages/hr/AttendancePage"));
+const LeavePage = lazy(() => import("@/pages/hr/LeavePage"));
+const PayrollPage = lazy(() => import("@/pages/hr/PayrollPage"));
+const PayslipPage = lazy(() => import("@/pages/hr/PayslipPage"));
+const RecruitmentPage = lazy(() => import("@/pages/hr/RecruitmentPage"));
 const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
 const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
 const MailPage = lazy(() => import("@/pages/mail/MailPage"));
@@ -88,6 +98,16 @@ export const router = createBrowserRouter([
           { path: "finance/transactions", element: page(TransactionsPage) },
           { path: "finance/reports", element: page(ReportsPage) },
           { path: "finance/budgets", element: page(BudgetsPage) },
+          { path: "hr", element: page(HrOverviewPage) },
+          { path: "hr/employees", element: page(EmployeesPage) },
+          { path: "hr/employees/:id", element: page(EmployeeProfilePage) },
+          { path: "hr/org-chart", element: page(OrgChartPage) },
+          { path: "hr/departments", element: page(DepartmentsPage) },
+          { path: "hr/attendance", element: page(AttendancePage) },
+          { path: "hr/leave", element: page(LeavePage) },
+          { path: "hr/payroll", element: page(PayrollPage, EDITORS) },
+          { path: "hr/payroll/payslips/:id", element: page(PayslipPage, EDITORS) },
+          { path: "hr/recruitment", element: page(RecruitmentPage) },
           { path: "calendar", element: page(CalendarPage) },
           { path: "chat", element: page(ChatPage) },
           { path: "messages", element: <Navigate to="/chat" replace /> },

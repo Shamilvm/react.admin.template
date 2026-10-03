@@ -2,6 +2,7 @@ import {
   LayoutDashboard, BarChart3, Users, Package, ShoppingCart,
   CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
   Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target,
+  HeartHandshake, Contact, Network, Building2, Clock, Plane, Wallet, BriefcaseBusiness,
   type LucideIcon,
 } from "lucide-react";
 import type { TKey } from "@/i18n";
@@ -48,6 +49,19 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    labelKey: "layout.nav.sections.hr",
+    items: [
+      { labelKey: "layout.nav.hrOverview", to: "/hr", icon: HeartHandshake, end: true, keywords: ["hr", "people", "hrm"] },
+      { labelKey: "layout.nav.employees", to: "/hr/employees", icon: Contact, keywords: ["staff", "directory", "team"] },
+      { labelKey: "layout.nav.orgChart", to: "/hr/org-chart", icon: Network, keywords: ["hierarchy", "reporting", "structure"] },
+      { labelKey: "layout.nav.departments", to: "/hr/departments", icon: Building2, keywords: ["teams", "divisions"] },
+      { labelKey: "layout.nav.attendance", to: "/hr/attendance", icon: Clock, keywords: ["check-in", "timesheet", "presence"] },
+      { labelKey: "layout.nav.leave", to: "/hr/leave", icon: Plane, badge: "5", keywords: ["vacation", "time off", "pto", "holiday"] },
+      { labelKey: "layout.nav.payroll", to: "/hr/payroll", icon: Wallet, keywords: ["salary", "payslip", "wages"] },
+      { labelKey: "layout.nav.recruitment", to: "/hr/recruitment", icon: BriefcaseBusiness, keywords: ["hiring", "jobs", "candidates", "ats"] },
+    ],
+  },
+  {
     labelKey: "layout.nav.sections.workspace",
     items: [
       { labelKey: "layout.nav.calendar", to: "/calendar", icon: CalendarDays, keywords: ["events", "schedule"] },
@@ -88,4 +102,5 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { labelKey: "layout.quickActions.createUser", to: "/users/new", keywords: ["add", "invite"] },
   { labelKey: "layout.quickActions.createProduct", to: "/products/new", keywords: ["add", "inventory"] },
   { labelKey: "layout.quickActions.createInvoice", to: "/finance/invoices/new", keywords: ["add", "bill", "finance"] },
+  { labelKey: "layout.quickActions.requestLeave", to: "/hr/leave?request=1", keywords: ["vacation", "time off", "pto"] },
 ];

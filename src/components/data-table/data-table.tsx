@@ -63,6 +63,8 @@ export interface DataTableProps<TData> {
   exportFilename?: string;
   emptyState?: DataTableEmptyState;
   initialSorting?: SortingState;
+  /** Filters applied on first render, e.g. from a URL param. Select filters take a string array. */
+  initialColumnFilters?: ColumnFiltersState;
   pageSizeOptions?: number[];
   /** Plural noun for the result count, e.g. "users". */
   /** Full count phrase, e.g. `(n) => t("users.list.count", { count: n })`. */
@@ -119,6 +121,7 @@ export function DataTable<TData>({
   exportFilename,
   emptyState,
   initialSorting = [],
+  initialColumnFilters,
   pageSizeOptions = [10, 20, 50, 100],
   resultLabel = (count) => t("table.results", { count }),
   className,
@@ -195,7 +198,7 @@ export function DataTable<TData>({
   );
 
   const [sorting, setSorting] = React.useState<SortingState>(initialSorting);
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(initialColumnFilters ?? []);
   const [globalFilter, setGlobalFilter] = React.useState("");
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
   const [pageIndex, setPageIndex] = React.useState(0);
