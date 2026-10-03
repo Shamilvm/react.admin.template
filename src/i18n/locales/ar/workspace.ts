@@ -8,6 +8,28 @@ export const workspace: Messages["workspace"] = {
     newEvent: "فعالية جديدة",
     previousMonth: "الشهر السابق",
     nextMonth: "الشهر التالي",
+    previous: "السابق",
+    next: "التالي",
+    views: {
+      month: "شهر",
+      week: "أسبوع",
+      day: "يوم",
+      agenda: "جدول الأعمال",
+    },
+    range: "{start} – {end}",
+    now: "الآن",
+    slotHint: "انقر على خانة فارغة لإضافة فعالية.",
+    agenda: {
+      empty: "لا شيء مجدول خلال الأيام الثلاثين القادمة.",
+      tomorrow: "غدًا",
+    },
+    durations: {
+      m30: "30 دقيقة",
+      h1: "ساعة واحدة",
+      h90: "ساعة ونصف",
+      h2: "ساعتان",
+      h3: "3 ساعات",
+    },
     eventCount: plural({
       zero: "لا توجد فعاليات",
       one: "فعالية واحدة",
@@ -53,6 +75,7 @@ export const workspace: Messages["workspace"] = {
       time: "الوقت",
       category: "الفئة",
       participants: "المشاركون",
+      duration: "المدة",
     },
     validation: {
       titleMin: "يجب أن يتكون العنوان من حرفين على الأقل",
