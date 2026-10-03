@@ -13,6 +13,7 @@ import { settings } from "./settings";
 import { fields } from "./fields";
 import { chat } from "./chat";
 import { mail } from "./mail";
+import { finance } from "./finance";
 
 export const en = {
   common,
@@ -30,4 +31,5 @@ export const en = {
   fields,
   chat,
   mail,
+  finance,
 };

@@ -26,6 +26,14 @@ const ProductDetailPage = lazy(() => import("@/pages/products/ProductDetailPage"
 const ProductFormPage = lazy(() => import("@/pages/products/ProductFormPage"));
 const OrdersPage = lazy(() => import("@/pages/orders/OrdersPage"));
 const OrderDetailPage = lazy(() => import("@/pages/orders/OrderDetailPage"));
+const FinanceOverviewPage = lazy(() => import("@/pages/finance/FinanceOverviewPage"));
+const InvoicesPage = lazy(() => import("@/pages/finance/InvoicesPage"));
+const InvoiceFormPage = lazy(() => import("@/pages/finance/InvoiceFormPage"));
+const InvoiceDetailPage = lazy(() => import("@/pages/finance/InvoiceDetailPage"));
+const ExpensesPage = lazy(() => import("@/pages/finance/ExpensesPage"));
+const TransactionsPage = lazy(() => import("@/pages/finance/TransactionsPage"));
+const ReportsPage = lazy(() => import("@/pages/finance/ReportsPage"));
+const BudgetsPage = lazy(() => import("@/pages/finance/BudgetsPage"));
 const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
 const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
 const MailPage = lazy(() => import("@/pages/mail/MailPage"));
@@ -72,6 +80,14 @@ export const router = createBrowserRouter([
           { path: "products/:id/edit", element: page(ProductFormPage, EDITORS) },
           { path: "orders", element: page(OrdersPage) },
           { path: "orders/:id", element: page(OrderDetailPage) },
+          { path: "finance", element: page(FinanceOverviewPage) },
+          { path: "finance/invoices", element: page(InvoicesPage) },
+          { path: "finance/invoices/new", element: page(InvoiceFormPage, EDITORS) },
+          { path: "finance/invoices/:id", element: page(InvoiceDetailPage) },
+          { path: "finance/expenses", element: page(ExpensesPage) },
+          { path: "finance/transactions", element: page(TransactionsPage) },
+          { path: "finance/reports", element: page(ReportsPage) },
+          { path: "finance/budgets", element: page(BudgetsPage) },
           { path: "calendar", element: page(CalendarPage) },
           { path: "chat", element: page(ChatPage) },
           { path: "messages", element: <Navigate to="/chat" replace /> },

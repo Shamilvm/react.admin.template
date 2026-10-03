@@ -1,6 +1,7 @@
 import {
   LayoutDashboard, BarChart3, Users, Package, ShoppingCart,
   CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
+  Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target,
   type LucideIcon,
 } from "lucide-react";
 import type { TKey } from "@/i18n";
@@ -33,6 +34,17 @@ export const NAV_SECTIONS: NavSection[] = [
       { labelKey: "layout.nav.users", to: "/users", icon: Users, keywords: ["members", "team", "people"] },
       { labelKey: "layout.nav.products", to: "/products", icon: Package, keywords: ["inventory", "catalog"] },
       { labelKey: "layout.nav.orders", to: "/orders", icon: ShoppingCart, badge: "12", keywords: ["sales", "fulfillment"] },
+    ],
+  },
+  {
+    labelKey: "layout.nav.sections.finance",
+    items: [
+      { labelKey: "layout.nav.financeOverview", to: "/finance", icon: Landmark, end: true, keywords: ["finance", "cash", "accounting"] },
+      { labelKey: "layout.nav.invoices", to: "/finance/invoices", icon: FileText, badge: "5", keywords: ["billing", "receivables", "clients"] },
+      { labelKey: "layout.nav.expenses", to: "/finance/expenses", icon: Receipt, keywords: ["spending", "reimbursement", "receipts"] },
+      { labelKey: "layout.nav.transactions", to: "/finance/transactions", icon: ArrowLeftRight, keywords: ["bank", "ledger", "payments"] },
+      { labelKey: "layout.nav.reports", to: "/finance/reports", icon: FileBarChart, keywords: ["profit", "loss", "p&l", "cash flow", "aging"] },
+      { labelKey: "layout.nav.budgets", to: "/finance/budgets", icon: Target, keywords: ["planning", "forecast", "departments"] },
     ],
   },
   {
@@ -75,4 +87,5 @@ export interface QuickAction {
 export const QUICK_ACTIONS: QuickAction[] = [
   { labelKey: "layout.quickActions.createUser", to: "/users/new", keywords: ["add", "invite"] },
   { labelKey: "layout.quickActions.createProduct", to: "/products/new", keywords: ["add", "inventory"] },
+  { labelKey: "layout.quickActions.createInvoice", to: "/finance/invoices/new", keywords: ["add", "bill", "finance"] },
 ];

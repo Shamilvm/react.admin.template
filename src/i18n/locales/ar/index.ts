@@ -14,6 +14,7 @@ import { settings } from "./settings";
 import { fields } from "./fields";
 import { chat } from "./chat";
 import { mail } from "./mail";
+import { finance } from "./finance";
 
 export const ar: Messages = {
   common,
@@ -31,4 +32,5 @@ export const ar: Messages = {
   fields,
   chat,
   mail,
+  finance,
 };
