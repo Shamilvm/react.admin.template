@@ -51,7 +51,7 @@ A production-grade, fully responsive admin dashboard template built with **React
 - **Settings** — Profile, Appearance (language, theme mode, palettes), Notifications and Billing.
 - **Advanced data table** — global search, per-column filters (text / multi-select / number range / date range), filter row under the header, faceted toolbar filters, sorting, pinning, reordering, visibility, density, pagination, row selection with bulk actions, CSV export, and persisted per-table preferences.
 - **Bilingual** — English and Arabic, typed dictionaries, pluralisation, locale-aware dates/numbers/currency, full RTL layout.
-- **Theming** — 19 palettes × light/dark mode, CSS-variable driven (charts recolour automatically).
+- **Theming** — 5 design packs (Classic, Minimal, Soft, Glass, Bold) with a first-run picker, 19 palettes × light/dark mode, CSS-variable driven (charts recolour automatically).
 - **Auth & roles** — mock login, route guards, role-based routes (admin / manager / viewer), 403 and 404 pages.
 - **Command palette** (`⌘K` / `Ctrl K`), notifications menu, toasts, modals, off-canvas panels, confirm dialogs.
 - **Fully responsive** — mobile drawer navigation, collapsible desktop sidebar, touch-friendly controls.
@@ -231,11 +231,31 @@ export const users = {
 
 ## Theming
 
+### Design packs
+
+A **design pack** is a complete visual style, so each project built from this template can have its own look. There are five packs (`src/lib/theme/packs.ts`):
+
+| Pack | Look | Palette · font |
+|---|---|---|
+| **Classic** (default) | Gradient sidebar, balanced corners, soft shadows | Emerald Green · System UI |
+| **Minimal** | Light bordered sidebar, flat, no shadows | Clean Minimal · Inter |
+| **Soft** | Floating sidebar and navbar, large radius, airy shadows | Lavender Dream · Plus Jakarta Sans |
+| **Glass** | Frosted translucent surfaces over a colourful canvas | Ocean Blue · Outfit |
+| **Bold** | Brutalist: square corners, 2px outlines, hard offset shadows | Sunset Coral · Space Grotesk |
+
+- **First run:** `/welcome` walks through an introduction, a pack picker and palette/mode fine-tuning. `OnboardingGate` sends visitors there until they finish or skip.
+- **Switching:** the layers icon in the navbar, Settings → Appearance → Design Pack, or "Show introduction" in the pack menu. Picking a pack also applies its palette and font; both can still be changed afterwards.
+- **How it works:** `ThemeProvider` sets `data-pack` on `<html>`. The `[data-pack]` blocks in `globals.css` override `--radius` and `--shadow-card/raised/overlay` (Tailwind's `rounded-*` and `shadow-card/raised/overlay` read these), and restyle surfaces: `Card` (`.pack-surface`) and any `border bg-card shadow-card` panel. Sidebar variant, sidebar rounding and navbar classes come from each pack's `layout`.
+- **Per project:** set `DEFAULT_PACK` in `src/store/ui.store.ts`.
+- **Adding a pack:** add an entry to `PACKS` and its id to `PackId`, add a `[data-pack="…"]` block to `globals.css`, then add its name and description under `settings.appearance.packs.items` in both locales.
+
+### Palettes, mode and fonts
+
 - **19 palettes** (`src/lib/theme/palettes.ts`): Sapphire Indigo, Ocean Blue, Royal Violet, **Emerald Green (default)**, Midnight Navy, Graphite Gold, Burgundy Wine, Lagoon Teal, Electric Fuchsia, Sunset Coral, Citrus Lime, Blush Rose, Lavender Dream, Mint Frost, Cornflower Blue, Aqua Mist, Onyx Black, Deep Navy, Clean Minimal.
 - **Light / dark mode** (default: light), toggled from the navbar or Settings → Appearance.
 - Colours are HSL CSS variables (`--primary`, `--background`, `--chart-1…8`, `--sidebar-from/to`, …) consumed by Tailwind (`bg-primary`, `text-muted-foreground`, …) and charts.
 - **Typography** (Settings → Appearance): 14 Latin interface fonts (System UI, Inter, Plus Jakarta Sans, DM Sans, Manrope, Poppins, Outfit, Figtree, Lexend, Nunito, Work Sans, Space Grotesk, IBM Plex Sans, Source Sans 3), 10 Arabic fonts (IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, Noto Kufi Arabic, Readex Pro, Rubik, Changa, Noto Naskh Arabic, Amiri) and 4 text sizes (14–17px, scaling the whole rem-based UI). Fonts are defined in `src/lib/theme/fonts.ts` and loaded from Google Fonts only when selected. `ThemeProvider` sets `--font-latin`, `--font-arabic` and `--app-font-size`; the Arabic font comes first in the stack when the UI is in Arabic.
-- Change the defaults in `src/store/ui.store.ts` (`palette`, `mode`, `font`, `arabicFont`, `fontSize`, `locale`) and the `:root` fallback variables in `src/styles/globals.css`.
+- Change the defaults in `src/store/ui.store.ts` (`DEFAULT_PACK`, `palette`, `mode`, `font`, `arabicFont`, `fontSize`, `locale`) and the `:root` fallback variables in `src/styles/globals.css`.
 
 ## Dashboard widgets
 
