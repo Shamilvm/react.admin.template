@@ -1,0 +1,297 @@
+/*
+ * Theme layer for @veeyem/react-transfer-list. The package injects fixed
+ * light-blue styles at runtime (after this file), so every rule here carries
+ * the extra .app-transfer-list class to win on specificity. Left panel uses
+ * --primary, right panel --success; logical properties keep RTL correct.
+ */
+
+.app-transfer-list.stl-root {
+  padding: 0;
+  color: hsl(var(--foreground));
+  font-family: inherit;
+}
+
+/* ── Filter toggle and chips ─────────────────────────────────────── */
+.app-transfer-list .stl-filter-toggle {
+  border-radius: calc(var(--radius) - 2px);
+  border-color: hsl(var(--input));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+.app-transfer-list .stl-filter-toggle:hover { background: hsl(var(--muted)); }
+.app-transfer-list .stl-filter-toggle--open,
+.app-transfer-list .stl-filter-toggle--open:hover {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.08);
+  color: hsl(var(--primary));
+  box-shadow: none;
+}
+.app-transfer-list .stl-filter-toggle-badge { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+
+.app-transfer-list .stl-chip {
+  background: hsl(var(--primary) / 0.08);
+  border-color: hsl(var(--primary) / 0.25);
+  color: hsl(var(--primary));
+}
+.app-transfer-list .stl-chip-remove { background: hsl(var(--primary) / 0.15); color: hsl(var(--primary)); }
+.app-transfer-list .stl-clear-all { color: hsl(var(--destructive)); }
+
+/* ── Filter panel ────────────────────────────────────────────────── */
+.app-transfer-list .stl-filter-panel {
+  border-color: hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  box-shadow: var(--shadow-card);
+}
+.app-transfer-list .stl-filter-panel__header,
+.app-transfer-list .stl-filter-panel__footer {
+  border-color: hsl(var(--border));
+  background: hsl(var(--muted) / 0.5);
+  border-radius: 0;
+}
+.app-transfer-list .stl-filter-panel__title { color: hsl(var(--foreground)); }
+.app-transfer-list .stl-filter-panel__icon {
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: none;
+}
+.app-transfer-list .stl-filter-panel__active-badge {
+  background: hsl(var(--primary) / 0.1);
+  border-color: hsl(var(--primary) / 0.25);
+  color: hsl(var(--primary));
+}
+.app-transfer-list .stl-filter-panel__meta,
+.app-transfer-list .stl-filter-panel__footer-hint { color: hsl(var(--muted-foreground)); }
+.app-transfer-list .stl-filter-scroll { scrollbar-color: hsl(var(--border)) transparent; }
+.app-transfer-list .stl-filter-scroll::-webkit-scrollbar-thumb { background: hsl(var(--border)); }
+
+.app-transfer-list .stl-filter-field {
+  border-color: hsl(var(--border));
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--card));
+}
+.app-transfer-list .stl-filter-field:hover { border-color: hsl(var(--primary) / 0.4); box-shadow: none; }
+.app-transfer-list .stl-filter-field--active {
+  border-color: hsl(var(--primary) / 0.5);
+  background: hsl(var(--primary) / 0.04);
+  box-shadow: none;
+}
+
+.app-transfer-list .stl-filter-btn { border-radius: calc(var(--radius) - 2px); }
+.app-transfer-list .stl-filter-btn--reset {
+  border-color: hsl(var(--input));
+  background: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
+}
+.app-transfer-list .stl-filter-btn--reset:hover {
+  border-color: hsl(var(--input));
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  box-shadow: none;
+}
+.app-transfer-list .stl-filter-btn--apply,
+.app-transfer-list .stl-filter-btn--apply:hover:not(:disabled) {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: none;
+}
+.app-transfer-list .stl-filter-btn--apply:hover:not(:disabled) { background: hsl(var(--primary) / 0.9); }
+.app-transfer-list .stl-filter-btn--apply:disabled {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+
+/* Filter fields are styled inline by the package, so these need !important. */
+.app-transfer-list .stl-filter-panel :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
+  background: hsl(var(--background)) !important;
+  border-color: hsl(var(--input)) !important;
+  border-radius: calc(var(--radius) - 2px) !important;
+  color: hsl(var(--foreground)) !important;
+  box-shadow: none !important;
+}
+.app-transfer-list .stl-filter-panel :is(input, select, textarea):focus {
+  border-color: hsl(var(--ring)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.15) !important;
+}
+/* Inline colours (React serialises hex as rgb()) remapped to tokens. */
+.app-transfer-list .stl-filter-panel :is([style*="color: rgb(15, 23, 42)"], [style*="color: rgb(51, 65, 85)"], [style*="color: rgb(55, 65, 81)"]) {
+  color: hsl(var(--foreground)) !important;
+}
+.app-transfer-list .stl-filter-panel :is([style*="color: rgb(71, 85, 105)"], [style*="color: rgb(100, 116, 139)"], [style*="color: rgb(107, 114, 128)"], [style*="color: rgb(156, 163, 175)"]) {
+  color: hsl(var(--muted-foreground)) !important;
+}
+.app-transfer-list .stl-filter-panel :is([style*="color: rgb(11, 170, 233)"], [style*="color: rgb(3, 105, 161)"], [style*="color: rgb(2, 132, 199)"]) {
+  color: hsl(var(--primary)) !important;
+}
+.app-transfer-list .stl-filter-panel [style*="background: rgb(255, 255, 255)"] {
+  background: hsl(var(--background)) !important;
+}
+.app-transfer-list .stl-filter-panel :is([style*="rgb(229, 231, 235)"], [style*="rgb(203, 213, 225)"]):not(input, select, textarea) {
+  border-color: hsl(var(--input)) !important;
+}
+.app-transfer-list .stl-filter-panel :is([style*="background: rgb(224, 242, 254)"], [style*="background: linear-gradient(rgb(224, 242, 254)"], [style*="background: rgb(240, 249, 255)"]) {
+  background: hsl(var(--primary) / 0.1) !important;
+  border-color: hsl(var(--primary) / 0.5) !important;
+  box-shadow: none !important;
+}
+.app-transfer-list .stl-filter-panel [style*="background: rgb(11, 170, 233)"] {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+.app-transfer-list .stl-filter-panel [style*="border-radius: 8px"] {
+  border-radius: calc(var(--radius) - 2px) !important;
+}
+.app-transfer-list .stl-filter-panel input:is([type="checkbox"], [type="radio"], [type="range"]) {
+  accent-color: hsl(var(--primary)) !important;
+}
+
+/* ── List panels ─────────────────────────────────────────────────── */
+.app-transfer-list .stl-panels { margin-top: 0; }
+.app-transfer-list .stl-list-panel {
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+}
+.app-transfer-list .stl-list-panel.stl-list-panel--left,
+.app-transfer-list .stl-list-panel.stl-list-panel--right {
+  border: 1px solid hsl(var(--border));
+  box-shadow: var(--shadow-card);
+}
+[data-pack="bold"] .app-transfer-list .stl-list-panel.stl-list-panel--left,
+[data-pack="bold"] .app-transfer-list .stl-list-panel.stl-list-panel--right {
+  border: 2px solid hsl(var(--foreground));
+}
+
+.app-transfer-list .stl-list-panel .stl-list-panel__header { border-bottom-color: hsl(var(--border)); }
+.app-transfer-list .stl-list-panel--left .stl-list-panel__header {
+  background: linear-gradient(to right, hsl(var(--primary) / 0.07), transparent);
+}
+.app-transfer-list .stl-list-panel--right .stl-list-panel__header {
+  border-bottom-color: hsl(var(--border));
+  background: linear-gradient(to right, hsl(var(--success) / 0.07), transparent);
+}
+[dir="rtl"] .app-transfer-list .stl-list-panel--left .stl-list-panel__header {
+  background: linear-gradient(to left, hsl(var(--primary) / 0.07), transparent);
+}
+[dir="rtl"] .app-transfer-list .stl-list-panel--right .stl-list-panel__header {
+  background: linear-gradient(to left, hsl(var(--success) / 0.07), transparent);
+}
+
+.app-transfer-list .stl-list-panel__title { color: hsl(var(--foreground)); font-weight: 600; }
+.app-transfer-list .stl-list-panel__badge {
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: none;
+}
+.app-transfer-list .stl-list-panel__badge.stl-list-panel__badge--right {
+  background: hsl(var(--success));
+  color: hsl(var(--success-foreground));
+  box-shadow: none;
+}
+.app-transfer-list .stl-list-panel__count {
+  color: hsl(var(--muted-foreground));
+  margin-left: 0;
+  margin-inline-start: 4px;
+}
+
+.app-transfer-list .stl-list-panel__move-all { color: hsl(var(--primary)); border-radius: calc(var(--radius) - 4px); }
+.app-transfer-list .stl-list-panel__move-all:hover:not(:disabled) { background: hsl(var(--primary) / 0.1); }
+.app-transfer-list .stl-list-panel__move-all.stl-list-panel__move-all--remove { color: hsl(var(--destructive)); }
+.app-transfer-list .stl-list-panel__move-all--remove:hover:not(:disabled) { background: hsl(var(--destructive) / 0.1); }
+
+.app-transfer-list .stl-list-panel__search-icon {
+  left: auto;
+  inset-inline-start: 10px;
+  color: hsl(var(--muted-foreground));
+}
+.app-transfer-list .stl-list-panel__search {
+  padding: 8px;
+  padding-inline: 32px 30px;
+  border-radius: calc(var(--radius) - 2px);
+  border-color: hsl(var(--input));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+}
+.app-transfer-list .stl-list-panel__search::placeholder { color: hsl(var(--muted-foreground)); }
+.app-transfer-list .stl-list-panel__search:focus {
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.15);
+}
+.app-transfer-list .stl-list-panel__search-clear {
+  right: auto;
+  inset-inline-end: 6px;
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+
+.app-transfer-list .stl-list-panel__toolbar {
+  border-color: hsl(var(--input));
+  border-radius: calc(var(--radius) - 2px);
+  background: hsl(var(--card));
+}
+.app-transfer-list .stl-toolbar-btn {
+  border-color: transparent;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+}
+.app-transfer-list .stl-toolbar-btn:hover,
+.app-transfer-list .stl-toolbar-btn--paste:hover {
+  border-color: transparent;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.app-transfer-list .stl-copy-paste-message { border-radius: calc(var(--radius) - 4px); }
+.app-transfer-list .stl-copy-paste-message--success { background: hsl(var(--success) / 0.1); color: hsl(var(--success)); }
+.app-transfer-list .stl-copy-paste-message--error,
+.app-transfer-list .stl-list-panel__error {
+  background: hsl(var(--destructive) / 0.1);
+  color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive) / 0.2);
+}
+
+.app-transfer-list .stl-list-panel .stl-list-panel__body {
+  background: transparent;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+.app-transfer-list .stl-list-scroll::-webkit-scrollbar-thumb,
+.app-transfer-list .stl-list-panel--right .stl-list-scroll::-webkit-scrollbar-thumb { background: hsl(var(--border)); }
+.app-transfer-list .stl-list-panel__empty { color: hsl(var(--muted-foreground)); font-size: 0.8125rem; }
+
+.app-transfer-list .stl-list-panel .stl-list-panel__row {
+  padding: 8px 14px;
+  border-bottom-color: hsl(var(--border) / 0.6);
+  background: transparent;
+}
+.app-transfer-list .stl-list-panel .stl-list-panel__row:hover { background: hsl(var(--primary) / 0.06); }
+.app-transfer-list .stl-list-panel .stl-list-panel__row--right:hover { background: hsl(var(--success) / 0.07); }
+.app-transfer-list .stl-list-panel__item-text { color: hsl(var(--foreground)); font-size: 0.875rem; }
+
+.app-transfer-list .stl-list-panel__avatar,
+.app-transfer-list .stl-list-panel__row--right .stl-list-panel__avatar { border-color: hsl(var(--card)); }
+.app-transfer-list .stl-list-panel__avatar-fallback {
+  width: 32px;
+  height: 32px;
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--card));
+  box-shadow: none;
+}
+.app-transfer-list .stl-list-panel__avatar-fallback.stl-list-panel__avatar-fallback--right {
+  background: hsl(var(--success) / 0.12);
+  color: hsl(var(--success));
+  box-shadow: none;
+}
+
+.app-transfer-list .stl-list-panel__row-action { color: hsl(var(--primary)); }
+.app-transfer-list .stl-list-panel__row-action.stl-list-panel__row-action--remove { color: hsl(var(--destructive)); }
+
+/* Arrows point toward the other panel, which swaps sides in RTL. */
+[dir="rtl"] .app-transfer-list :is(.stl-list-panel__row-action, .stl-list-panel__move-all) svg { scale: -1 1; }
+
+@media (max-width: 767px) {
+  .app-transfer-list .stl-panels { flex-direction: column; }
+}
