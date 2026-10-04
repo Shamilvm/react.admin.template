@@ -18,9 +18,16 @@ export type PaletteId =
 
 export type ColorMode = "light" | "dark";
 
+export type PackId = "classic" | "minimal" | "soft" | "glass" | "bold";
+
+/** Pack a fresh install starts with — change this per project. */
+export const DEFAULT_PACK: PackId = "classic";
+
 interface UIState {
   sidebarCollapsed: boolean;
   mobileNavOpen: boolean;
+  pack: PackId;
+  onboarded: boolean;
   palette: PaletteId;
   mode: ColorMode;
   font: LatinFontId;
@@ -32,6 +39,8 @@ interface UIState {
   setSidebarCollapsed: (collapsed: boolean) => void;
   setMobileNavOpen: (open: boolean) => void;
   setPalette: (palette: PaletteId) => void;
+  completeOnboarding: () => void;
+  resetOnboarding: () => void;
   setMode: (mode: ColorMode) => void;
   toggleMode: () => void;
   setFont: (font: LatinFontId) => void;
@@ -46,6 +55,8 @@ export const useUIStore = create<UIState>()(
     (set) => ({
       sidebarCollapsed: false,
       mobileNavOpen: false,
+      pack: DEFAULT_PACK,
+      onboarded: false,
       palette: "emerald-green",
       mode: "light",
       font: DEFAULT_LATIN_FONT,
@@ -57,6 +68,8 @@ export const useUIStore = create<UIState>()(
       setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
       setMobileNavOpen: (open) => set({ mobileNavOpen: open }),
       setPalette: (palette) => set({ palette }),
+      completeOnboarding: () => set({ onboarded: true }),
+      resetOnboarding: () => set({ onboarded: false }),
       setMode: (mode) => set({ mode }),
       toggleMode: () => set((s) => ({ mode: s.mode === "dark" ? "light" : "dark" })),
       setFont: (font) => set({ font }),
@@ -69,6 +82,8 @@ export const useUIStore = create<UIState>()(
       name: "admin-ui",
       partialize: (state) => ({
         sidebarCollapsed: state.sidebarCollapsed,
+        pack: state.pack,
+        onboarded: state.onboarded,
         palette: state.palette,
         mode: state.mode,
         font: state.font,

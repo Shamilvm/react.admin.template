@@ -19,7 +19,7 @@ function AppShell({
   ...props
 }: AppShellProps) {
   return (
-    <div className={cn("flex h-screen h-dvh overflow-hidden bg-background", className)} {...props}>
+    <div className={cn("pack-canvas flex h-screen h-dvh overflow-hidden bg-background", className)} {...props}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[110] focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:shadow-overlay"

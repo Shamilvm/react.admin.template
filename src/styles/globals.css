@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 /*
- * Design tokens — 19 colour directions, semantic layer, dark mode.
- * Mirrors react-theme-main/src/styles/globals.css exactly.
+ * Design tokens — 19 colour directions, semantic layer, dark mode,
+ * then design packs ([data-pack], see src/lib/theme/packs.ts).
  */
 
 @layer base {
@@ -82,6 +82,9 @@
     --chart-other: #94a3b8;
 
     --radius: 0.625rem;
+    --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+    --shadow-raised: 0 4px 6px -1px rgb(15 23 42 / 0.07), 0 2px 4px -2px rgb(15 23 42 / 0.05);
+    --shadow-overlay: 0 20px 25px -5px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
 
     --font-latin: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     --font-arabic: "IBM Plex Sans Arabic";
@@ -173,6 +176,67 @@
     --border:240 6% 90%;--input:240 6% 88%;--ring:240 6% 10%;
     --sidebar-from:240 10% 4%;--sidebar-to:240 6% 12%;
   }
+}
+
+/* ── 5 · Design packs ([data-pack] on <html>) ─────────────────────
+ * Classic uses the :root values above. Surfaces are .pack-surface (Card,
+ * glass sidebar) or any hand-built `border bg-card shadow-card` panel;
+ * .pack-canvas is the app background.                                 */
+[data-pack="minimal"] {
+  --radius: 0.375rem;
+  --shadow-card: none;
+  --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-overlay: 0 10px 24px -6px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04);
+}
+
+[data-pack="soft"] {
+  --radius: 1rem;
+  --shadow-card: 0 2px 4px -2px rgb(15 23 42 / 0.04), 0 12px 32px -8px rgb(15 23 42 / 0.10);
+  --shadow-raised: 0 8px 20px -6px rgb(15 23 42 / 0.12);
+  --shadow-overlay: 0 24px 48px -12px rgb(15 23 42 / 0.22);
+}
+[data-pack="soft"] :is(.pack-surface, .border.shadow-card) { border-color: transparent; }
+[data-pack="soft"].dark :is(.pack-surface, .border.shadow-card) { border-color: hsl(var(--border)); }
+
+[data-pack="glass"] {
+  --radius: 0.875rem;
+  --shadow-card: 0 8px 32px -12px rgb(15 23 42 / 0.18);
+  --shadow-raised: 0 8px 24px -8px rgb(15 23 42 / 0.18);
+  --shadow-overlay: 0 24px 48px -12px rgb(15 23 42 / 0.28);
+}
+[data-pack="glass"] .pack-canvas {
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, hsl(var(--brand-soft) / 0.55), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 100%, hsl(var(--brand-tint)), transparent 60%),
+    radial-gradient(40rem 30rem at 100% 0%, hsl(330 90% 85% / 0.45), transparent 60%),
+    hsl(var(--background));
+}
+[data-pack="glass"].dark .pack-canvas {
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, hsl(var(--brand-primary) / 0.35), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 100%, hsl(var(--brand-deep) / 0.5), transparent 60%),
+    hsl(var(--background));
+}
+[data-pack="glass"] :is(.pack-surface, .bg-card.shadow-card) {
+  background-color: hsl(var(--card) / 0.6);
+  border-color: rgb(255 255 255 / 0.6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+[data-pack="glass"].dark :is(.pack-surface, .bg-card.shadow-card) {
+  background-color: hsl(var(--card) / 0.55);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+[data-pack="bold"] {
+  --radius: 0rem;
+  --shadow-card: 4px 4px 0 0 hsl(var(--foreground));
+  --shadow-raised: 3px 3px 0 0 hsl(var(--foreground));
+  --shadow-overlay: 6px 6px 0 0 hsl(var(--foreground));
+}
+[data-pack="bold"] :is(.pack-surface, .border.shadow-card) {
+  border-width: 2px;
+  border-color: hsl(var(--foreground));
 }
 
 @layer base {

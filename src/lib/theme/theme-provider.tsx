@@ -3,18 +3,19 @@ import { useUIStore } from "@/store/ui.store";
 import { FONT_SIZES, getArabicFont, getLatinFont, loadGoogleFonts } from "./fonts";
 
 /**
- * Applies [data-theme], the .dark class and the font variables to <html>
+ * Applies [data-pack], [data-theme], the .dark class and the font variables to <html>
  * whenever the Zustand UI store changes. Must be mounted once near the root.
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const { palette, mode, font, arabicFont, fontSize } = useUIStore();
+  const { pack, palette, mode, font, arabicFont, fontSize } = useUIStore();
 
   React.useEffect(() => {
     const root = document.documentElement;
+    root.dataset.pack = pack;
     root.dataset.theme = palette;
     root.classList.toggle("dark", mode === "dark");
     root.style.colorScheme = mode;
-  }, [palette, mode]);
+  }, [pack, palette, mode]);
 
   React.useLayoutEffect(() => {
     const latin = getLatinFont(font);
