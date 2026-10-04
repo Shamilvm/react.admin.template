@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, Settings, Search, LogOut, User, Palette, Languages, Check, Lock, Layers, Sparkles } from "lucide-react";
+import { Menu, Moon, Sun, Settings, Search, LogOut, User, Palette, Check, Lock, Layers, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -8,45 +8,17 @@ import { useUIStore } from "@/store/ui.store";
 import { useAuthStore } from "@/store/auth.store";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useIsDesktop } from "@/hooks/use-media-query";
-import { LOCALES, useI18n, type Locale } from "@/i18n";
+import { useI18n } from "@/i18n";
 import { PACKS, applyPack, usePack } from "@/lib/theme/packs";
 import { PackSwatch } from "@/components/theme/pack-picker";
 import { NotificationsMenu } from "./notifications-menu";
+import { LanguageMenu } from "./language-menu";
 
 export interface NavbarProps {
   className?: string;
 }
 
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-
-function LanguageMenu() {
-  const { locale, setLocale, t } = useI18n();
-  return (
-    <DropdownMenu
-      bare
-      ariaLabel={t("common.language.change")}
-      align="right"
-      className="[&>button]:rounded-md"
-      trigger={
-        <span className="flex h-9 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:h-8">
-          <Languages className="size-4" />
-          <span className="hidden uppercase sm:inline">{locale}</span>
-        </span>
-      }
-      header={
-        <p className="px-3 pt-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-          {t("common.language.label")}
-        </p>
-      }
-      items={(Object.keys(LOCALES) as Locale[]).map((code) => ({
-        label: `${LOCALES[code].flag}  ${LOCALES[code].nativeLabel}`,
-        selected: code === locale,
-        icon: code === locale ? <Check /> : <span className="block size-4" />,
-        onClick: () => setLocale(code),
-      }))}
-    />
-  );
-}
 
 function PackMenu() {
   const { t } = useI18n();
