@@ -10,16 +10,16 @@
 @layer base {
   /* ── 1 · Brand ramp (set by [data-theme]) ─────────────────────── */
   :root {
-    --brand-primary: 161 94% 26%;
-    --brand-deep:    164 86% 16%;
-    --brand-bright:  160 84% 39%;
-    --brand-soft:    156 72% 67%;
-    --brand-tint:    149 80% 92%;
+    --brand-primary: 146 82% 28%;
+    --brand-deep:    150 76% 16%;
+    --brand-bright:  142 71% 45%;
+    --brand-soft:    141 76% 73%;
+    --brand-tint:    138 76% 93%;
   }
 
   [data-theme="ocean-blue"]        { --brand-primary:201 96% 32%;--brand-deep:202 80% 24%;--brand-bright:199 89% 48%;--brand-soft:199 95% 74%;--brand-tint:204 94% 94%; }
   [data-theme="royal-violet"]      { --brand-primary:263 70% 50%;--brand-deep:264 67% 30%;--brand-bright:258 90% 66%;--brand-soft:252 95% 85%;--brand-tint:251 91% 95%; }
-  [data-theme="emerald-green"]     { --brand-primary:161 94% 26%;--brand-deep:164 86% 16%;--brand-bright:160 84% 39%;--brand-soft:156 72% 67%;--brand-tint:149 80% 92%; }
+  [data-theme="emerald-green"]     { --brand-primary:146 82% 28%;--brand-deep:150 76% 16%;--brand-bright:142 71% 45%;--brand-soft:141 76% 73%;--brand-tint:138 76% 93%; }
   [data-theme="midnight-navy"]     { --brand-primary:224 64% 33%;--brand-deep:226 57% 18%;--brand-bright:217 91% 60%;--brand-soft:213 97% 82%;--brand-tint:214 95% 94%; }
   [data-theme="graphite-gold"]     { --brand-primary:32 94% 38%;--brand-deep:220 13% 18%;--brand-bright:38 92% 50%;--brand-soft:48 96% 77%;--brand-tint:48 100% 95%; }
   [data-theme="burgundy-wine"]     { --brand-primary:343 78% 35%;--brand-deep:341 74% 20%;--brand-bright:347 77% 50%;--brand-soft:353 96% 85%;--brand-tint:356 100% 96%; }

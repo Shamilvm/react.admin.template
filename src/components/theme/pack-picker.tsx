@@ -9,7 +9,7 @@ import { useUIStore, type PackId } from "@/store/ui.store";
 
 const paletteColor = (pack: DesignPack) =>
   pack.preview.color ??
-  PALETTES.find((p) => p.id === pack.defaults.palette)?.primaryColor ?? "#059669";
+  PALETTES.find((p) => p.id === pack.defaults.palette)?.primaryColor ?? "#0d8240";
 
 /** Miniature app shell drawn with the pack's static preview values. */
 export function PackPreview({ pack, className }: { pack: DesignPack; className?: string }) {

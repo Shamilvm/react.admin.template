@@ -12,7 +12,7 @@ export const PALETTES: PaletteInfo[] = [
   { id: "sapphire-indigo", name: "Sapphire Indigo", primaryColor: "#4f46e5", accentColor: "#6366f1", description: "Modern indigo with vibrant blue undertones" },
   { id: "ocean-blue", name: "Ocean Blue", primaryColor: "#0284c7", accentColor: "#38bdf8", description: "Clean corporate azure with high contrast" },
   { id: "royal-violet", name: "Royal Violet", primaryColor: "#7c3aed", accentColor: "#a78bfa", description: "Deep purple luxury aesthetic" },
-  { id: "emerald-green", name: "Emerald Green", primaryColor: "#059669", accentColor: "#34d399", description: "Refreshing botanical emerald green" },
+  { id: "emerald-green", name: "Emerald Green", primaryColor: "#0d8240", accentColor: "#22c55e", description: "Refreshing botanical emerald green" },
   { id: "midnight-navy", name: "Midnight Navy", primaryColor: "#1e3a8a", accentColor: "#3b82f6", description: "Authoritative deep navy blue" },
   { id: "graphite-gold", name: "Graphite Gold", primaryColor: "#ca8a04", accentColor: "#facc15", description: "Sleek slate with warm amber gold" },
   { id: "burgundy-wine", name: "Burgundy Wine", primaryColor: "#9f1239", accentColor: "#fb7185", description: "Sophisticated deep ruby wine" },
