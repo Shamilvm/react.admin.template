@@ -89,6 +89,9 @@ export const layout = {
     profile: "Profile",
     appearance: "Appearance",
     signOut: "Sign out",
+    designPack: "Design pack",
+    appearanceSettings: "Appearance settings",
+    showIntro: "Show introduction",
   },
   commandPalette: {
     label: "Search pages",

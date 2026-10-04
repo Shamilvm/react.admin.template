@@ -8,6 +8,8 @@ import { PALETTES } from "@/lib/theme/palettes";
 import { useToast } from "@/components/ui/toast";
 import { LOCALES, t as translateNow, useI18n, type Locale } from "@/i18n";
 import { TypographySettings } from "./typography-settings";
+import { PackGrid } from "@/components/theme/pack-picker";
+import type { PackId } from "@/store/ui.store";
 
 const optionClass = (selected: boolean) =>
   `flex items-center gap-3 rounded-lg border p-4 text-start transition-all ${
@@ -32,6 +34,16 @@ export default function AppearancePage() {
     });
   };
 
+  const handleSelectPack = (id: PackId) => {
+    toast({
+      title: t("settings.appearance.packs.updatedTitle"),
+      description: t("settings.appearance.packs.updatedBody", {
+        name: t(`settings.appearance.packs.items.${id}.name`),
+      }),
+      tone: "success",
+    });
+  };
+
   const handleSelectLocale = (code: Locale) => {
     if (code === locale) return;
     setLocale(code);
@@ -48,6 +60,17 @@ export default function AppearancePage() {
         title={t("settings.appearance.title")}
         description={t("settings.appearance.description", { count: paletteCount })}
       />
+
+      {/* Design Pack */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base font-semibold">{t("settings.appearance.packs.title")}</CardTitle>
+          <p className="text-xs text-muted-foreground mt-0.5">{t("settings.appearance.packs.description")}</p>
+        </CardHeader>
+        <CardContent>
+          <PackGrid onSelect={handleSelectPack} />
+        </CardContent>
+      </Card>
 
       {/* Language & Direction */}
       <Card>

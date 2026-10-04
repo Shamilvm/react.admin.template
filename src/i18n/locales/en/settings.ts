@@ -99,6 +99,20 @@ export const settings = {
       dark: "Dark Mode",
       darkDescription: "Sleek, low-glare nighttime look",
     },
+    packs: {
+      title: "Design Pack",
+      description: "A complete visual style — corners, shadows, surfaces, sidebar and navbar. Picking one also sets its palette and font.",
+      active: "Active",
+      updatedTitle: "Design pack applied",
+      updatedBody: "Now using the {name} pack.",
+      items: {
+        classic: { name: "Classic", description: "Gradient sidebar, balanced corners and soft shadows." },
+        minimal: { name: "Minimal", description: "Flat, bordered and quiet. Light sidebar, no shadows." },
+        soft: { name: "Soft", description: "Floating sidebar, generous radius and airy shadows." },
+        glass: { name: "Glass", description: "Translucent frosted surfaces over a colourful canvas." },
+        bold: { name: "Bold", description: "Brutalist: square corners, thick outlines, hard shadows." },
+      },
+    },
     palettes: {
       title: "Color Palettes ({count} Themes)",
       description: "Select any curated color scheme to instantly style buttons, accents, sidebars, and charts.",

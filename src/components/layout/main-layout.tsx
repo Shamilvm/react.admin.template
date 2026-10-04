@@ -10,6 +10,7 @@ import {
   SidebarItem, SidebarFooter,
 } from "./sidebar";
 import { useUIStore } from "@/store/ui.store";
+import { usePack } from "@/lib/theme/packs";
 import { Badge } from "@/components/ui/badge";
 import { useI18n, useT } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -48,17 +49,26 @@ function Brand() {
 function DesktopSidebar() {
   const { sidebarCollapsed, toggleSidebar } = useUIStore();
   const t = useT();
+  const { layout } = usePack();
   const toggleLabel = sidebarCollapsed ? t("layout.sidebar.expandSidebar") : t("layout.sidebar.collapseSidebar");
 
   return (
-    <Sidebar variant="rail" collapsed={sidebarCollapsed} className="hidden lg:flex">
+    <Sidebar
+      variant={layout.sidebar}
+      rounded={layout.sidebarRounded}
+      collapsed={sidebarCollapsed}
+      className={cn("hidden lg:flex", layout.sidebarClassName)}
+    >
       <Brand />
       <SidebarNav collapsed={sidebarCollapsed} />
       <SidebarFooter>
         <button
           onClick={toggleSidebar}
           className={cn(
-            "mx-2 flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20",
+            "mx-2 flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2",
+            layout.sidebar === "rail"
+              ? "text-white/60 hover:bg-white/10 hover:text-white focus-visible:ring-white/20"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring",
             sidebarCollapsed && "justify-center px-0",
           )}
           title={toggleLabel}
@@ -77,6 +87,7 @@ function DesktopSidebar() {
 function MobileSidebar() {
   const { mobileNavOpen, setMobileNavOpen } = useUIStore();
   const t = useT();
+  const { layout } = usePack();
   const close = React.useCallback(() => setMobileNavOpen(false), [setMobileNavOpen]);
 
   React.useEffect(() => {
@@ -113,11 +124,13 @@ function MobileSidebar() {
         onClick={close}
       />
       <Sidebar
-        variant="rail"
+        variant={layout.sidebar}
         collapsed={false}
         width="w-[min(18rem,85vw)]"
         className={cn(
-          "absolute inset-y-0 start-0 h-full shadow-overlay transition-transform duration-300 ease-swift",
+          "absolute inset-y-0 start-0 h-full transition-transform duration-300 ease-swift",
+          mobileNavOpen ? "shadow-overlay" : "shadow-none",
+          layout.sidebar === "panel" && "border-e-0",
           mobileNavOpen ? "translate-x-0" : "-translate-x-full rtl:translate-x-full",
         )}
         role="dialog"
@@ -128,7 +141,12 @@ function MobileSidebar() {
           <button
             type="button"
             onClick={close}
-            className="flex size-8 items-center justify-center rounded-md text-white/70 hover:bg-white/10 hover:text-white"
+            className={cn(
+              "flex size-8 items-center justify-center rounded-md",
+              layout.sidebar === "rail"
+                ? "text-white/70 hover:bg-white/10 hover:text-white"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
             aria-label={t("layout.sidebar.closeNavigation")}
           >
             <X className="size-4" />

@@ -90,6 +90,9 @@ export const layout: Messages["layout"] = {
     profile: "الملف الشخصي",
     appearance: "المظهر",
     signOut: "تسجيل الخروج",
+    designPack: "حزمة التصميم",
+    appearanceSettings: "إعدادات المظهر",
+    showIntro: "عرض المقدمة",
   },
   commandPalette: {
     label: "البحث في الصفحات",

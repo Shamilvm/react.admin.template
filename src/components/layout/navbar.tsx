@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, Settings, Search, LogOut, User, Palette, Languages, Check, Lock } from "lucide-react";
+import { Menu, Moon, Sun, Settings, Search, LogOut, User, Palette, Languages, Check, Lock, Layers, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ import { useAuthStore } from "@/store/auth.store";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useIsDesktop } from "@/hooks/use-media-query";
 import { LOCALES, useI18n, type Locale } from "@/i18n";
+import { PACKS, applyPack, usePack } from "@/lib/theme/packs";
+import { PackSwatch } from "@/components/theme/pack-picker";
 import { NotificationsMenu } from "./notifications-menu";
 
 export interface NavbarProps {
@@ -46,6 +48,51 @@ function LanguageMenu() {
   );
 }
 
+function PackMenu() {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const active = usePack();
+  const resetOnboarding = useUIStore((s) => s.resetOnboarding);
+
+  return (
+    <DropdownMenu
+      bare
+      ariaLabel={t("layout.navbar.designPack")}
+      align="right"
+      className="[&>button]:rounded-md"
+      trigger={
+        <span className="flex h-9 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:h-8">
+          <Layers className="size-4" />
+          <span className="hidden xl:inline">{t(`settings.appearance.packs.items.${active.id}.name`)}</span>
+        </span>
+      }
+      header={
+        <p className="px-3 pt-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+          {t("layout.navbar.designPack")}
+        </p>
+      }
+      items={[
+        ...PACKS.map((pack) => ({
+          label: t(`settings.appearance.packs.items.${pack.id}.name`),
+          selected: pack.id === active.id,
+          icon: pack.id === active.id ? <Check /> : <PackSwatch pack={pack} />,
+          onClick: () => applyPack(pack.id),
+        })),
+        { separator: true },
+        { label: t("layout.navbar.appearanceSettings"), icon: <Palette />, onClick: () => navigate("/settings/appearance") },
+        {
+          label: t("layout.navbar.showIntro"),
+          icon: <Sparkles />,
+          onClick: () => {
+            resetOnboarding();
+            navigate("/welcome");
+          },
+        },
+      ]}
+    />
+  );
+}
+
 function Navbar({ className }: NavbarProps) {
   const { toggleSidebar, setMobileNavOpen, toggleMode, mode, setCommandPaletteOpen } = useUIStore();
   const { user, signOut } = useAuthStore();
@@ -53,11 +100,13 @@ function Navbar({ className }: NavbarProps) {
   const isDesktop = useIsDesktop();
   const { t } = useI18n();
   const userName = user?.name ?? "User";
+  const { layout } = usePack();
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b bg-card px-3 sm:gap-4 sm:px-4",
+        "sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4",
+        layout.navbarClassName,
         className,
       )}
     >
@@ -102,6 +151,8 @@ function Navbar({ className }: NavbarProps) {
         >
           <Search />
         </Button>
+
+        <PackMenu />
 
         <LanguageMenu />
 
