@@ -351,7 +351,9 @@ All controls are controlled components designed to work with React Hook Form’s
 
 ## UI components
 
-`src/components/ui` includes: Alert, Avatar / AvatarStack, Badge, Breadcrumb, Button, Card, Checkbox, ConfirmDialog, DescriptionList, DropdownMenu, EmptyState, FormField, FormSection, Input, Label, Modal, Offcanvas, PageHeader, Pagination, PasswordInput, Popover, Progress / ProgressCircle, RowActions, SearchInput, Select, Separator, Skeleton, Spinner, StatCard, StatusBadge, Stepper, Switch, Table, Tabs, Textarea, Timeline, Toast, Tooltip.
+`src/components/ui` includes: Alert, Avatar / AvatarStack, Badge, Breadcrumb, Button, Card, Checkbox, ConfirmDialog, DescriptionList, DropdownMenu, EmptyState, FormField, FormSection, Input, Label, Modal, Offcanvas, PageHeader, Pagination, PasswordInput, Popover, Progress / ProgressCircle, RowActions, SearchInput, Select, Separator, Skeleton, Spinner, StatCard, StatusBadge, Stepper, Switch, Table, Tabs, Textarea, Timeline, Toast, Tooltip, TransferList.
+
+**TransferList** is a general-purpose dual-list picker for choosing a subset of anything (members, permissions, recipients, products, countries…). It wraps [`@veeyem/react-transfer-list`](https://www.npmjs.com/package/@veeyem/react-transfer-list) with a theme layer (`transfer-list.css`) so it follows the palette, dark mode, design pack and RTL. `createLocalFetch(rows, { toItem, filters })` gives in-memory data the same search and filter panel as an API, and `inValues` matches select/checkbox/radio filter values. See UI kit → Transfer list (`/ui/transfer-list`) for static, filtered, async and copy/paste examples. Keep `remoteUrl`, `fetchFn`, `filters` and `onChange` referentially stable — the list refetches when they change. Its built-in labels ("excluded", "Move all", "Copy", …) are English only.
 
 Popovers and row menus are portalled with fixed positioning, flip upward near the viewport edge and respect RTL alignment.
 

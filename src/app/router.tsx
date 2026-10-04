@@ -65,6 +65,7 @@ const OverlaysPage = lazy(() => import("@/pages/ui-kit/OverlaysPage"));
 const TablesPage = lazy(() => import("@/pages/ui-kit/TablesPage"));
 const ChartsPage = lazy(() => import("@/pages/ui-kit/ChartsPage"));
 const NavigationPage = lazy(() => import("@/pages/ui-kit/NavigationPage"));
+const TransferListPage = lazy(() => import("@/pages/ui-kit/TransferListPage"));
 const CalendarPage = lazy(() => import("@/pages/calendar/CalendarPage"));
 const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
 const MailPage = lazy(() => import("@/pages/mail/MailPage"));
@@ -168,6 +169,7 @@ export const router = createBrowserRouter([
           { path: "ui/tables", element: page(TablesPage) },
           { path: "ui/charts", element: page(ChartsPage) },
           { path: "ui/navigation", element: page(NavigationPage) },
+          { path: "ui/transfer-list", element: page(TransferListPage) },
           { path: "settings/profile", element: page(ProfilePage) },
           { path: "settings/appearance", element: page(AppearancePage) },
           { path: "settings/notifications", element: page(NotificationsPage) },

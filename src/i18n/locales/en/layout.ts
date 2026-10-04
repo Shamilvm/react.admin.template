@@ -63,6 +63,7 @@ export const layout = {
     uiTables: "Tables",
     uiCharts: "Charts",
     uiNavigation: "Navigation & feedback",
+    uiTransferList: "Transfer list",
     recruitment: "Recruitment",
   },
   quickActions: {

@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, BarChart3, Users, Package, ShoppingCart,
   CalendarDays, MessageSquare, Mail, KanbanSquare, CreditCard, Bell, User, Palette, TextCursorInput,
-  Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target,
+  Landmark, FileText, Receipt, ArrowLeftRight, FileBarChart, Target, Columns2,
   HeartHandshake, Contact, Network, Building2, Clock, Plane, Wallet, BriefcaseBusiness,
   Shapes, PanelsTopLeft, Table2, ChartPie, ListTree, Inbox, BadgeDollarSign, LifeBuoy, SearchCode, UserRound, FileQuestion, ServerCrash, Construction, Hourglass, LogIn, UserPlus, KeyRound, LockKeyhole, ShieldCheck, MailOpen, MailCheck, Lock,
   type LucideIcon,
@@ -112,6 +112,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { labelKey: "layout.nav.uiTables", to: "/ui/tables", icon: Table2, keywords: ["table", "grid", "pagination", "datatable"] },
       { labelKey: "layout.nav.uiCharts", to: "/ui/charts", icon: ChartPie, keywords: ["chart", "graph", "donut", "sparkline"] },
       { labelKey: "layout.nav.uiNavigation", to: "/ui/navigation", icon: ListTree, keywords: ["tabs", "stepper", "timeline", "accordion", "breadcrumb", "empty state"] },
+      { labelKey: "layout.nav.uiTransferList", to: "/ui/transfer-list", icon: Columns2, keywords: ["transfer", "dual list", "picker", "assign", "permissions", "shuttle"] },
     ],
   },
   {

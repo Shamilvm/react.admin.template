@@ -64,6 +64,7 @@ export const layout: Messages["layout"] = {
     uiTables: "الجداول",
     uiCharts: "الرسوم البيانية",
     uiNavigation: "التنقل والتنبيهات",
+    uiTransferList: "قائمة النقل",
     recruitment: "التوظيف",
   },
   quickActions: {
