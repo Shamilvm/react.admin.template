@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuthStore, type AuthUser } from "@/store/auth.store";
+import { useUIStore } from "@/store/ui.store";
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuthStore();
@@ -37,6 +38,15 @@ export function RoleGuard({
   if (!role || !roles.includes(role)) {
     return <Navigate to="/403" replace />;
   }
+
+  return <>{children}</>;
+}
+
+/** Sends first-time visitors to the introduction and design-pack picker. */
+export function OnboardingGate({ children }: { children: React.ReactNode }) {
+  const onboarded = useUIStore((s) => s.onboarded);
+
+  if (!onboarded) return <Navigate to="/welcome" replace />;
 
   return <>{children}</>;
 }

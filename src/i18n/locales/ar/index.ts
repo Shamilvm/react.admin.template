@@ -18,6 +18,7 @@ import { finance } from "./finance";
 import { hr } from "./hr";
 import { pages } from "./pages";
 import { uiKit } from "./uiKit";
+import { welcome } from "./welcome";
 
 export const ar: Messages = {
   common,
@@ -39,4 +40,5 @@ export const ar: Messages = {
   hr,
   pages,
   uiKit,
+  welcome,
 };

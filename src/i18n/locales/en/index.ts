@@ -17,6 +17,7 @@ import { finance } from "./finance";
 import { hr } from "./hr";
 import { pages } from "./pages";
 import { uiKit } from "./uiKit";
+import { welcome } from "./welcome";
 
 export const en = {
   common,
@@ -38,4 +39,5 @@ export const en = {
   hr,
   pages,
   uiKit,
+  welcome,
 };

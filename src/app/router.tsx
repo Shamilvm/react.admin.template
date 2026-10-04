@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { MainLayout } from "@/components/layout/main-layout";
-import { AuthGuard, GuestGuard, RoleGuard } from "./auth-guard";
+import { AuthGuard, GuestGuard, OnboardingGate, RoleGuard } from "./auth-guard";
 import { RouteError } from "./route-error";
 import { PageSpinner } from "@/components/ui/spinner";
 import type { AuthUser } from "@/store/auth.store";
@@ -15,6 +15,7 @@ function page(Component: React.ComponentType, roles?: AuthUser["role"][]) {
   return roles ? <RoleGuard roles={roles}>{element}</RoleGuard> : element;
 }
 
+const WelcomePage = lazy(() => import("@/pages/welcome/WelcomePage"));
 const LoginPage = lazy(() => import("@/pages/login/LoginPage"));
 const RegisterPage = lazy(() => import("@/pages/auth/RegisterPage"));
 const ForgotPasswordPage = lazy(() => import("@/pages/auth/ForgotPasswordPage"));
@@ -80,8 +81,17 @@ const EDITORS: AuthUser["role"][] = ["admin", "manager"];
 
 export const router = createBrowserRouter([
   {
+    path: "/welcome",
+    element: page(WelcomePage),
+    errorElement: <RouteError />,
+  },
+  {
     path: "/login",
-    element: <GuestGuard>{page(LoginPage)}</GuestGuard>,
+    element: (
+      <OnboardingGate>
+        <GuestGuard>{page(LoginPage)}</GuestGuard>
+      </OnboardingGate>
+    ),
     errorElement: <RouteError />,
   },
   { path: "/403", element: page(ForbiddenPage), errorElement: <RouteError /> },
@@ -99,9 +109,11 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <AuthGuard>
-        <MainLayout />
-      </AuthGuard>
+      <OnboardingGate>
+        <AuthGuard>
+          <MainLayout />
+        </AuthGuard>
+      </OnboardingGate>
     ),
     errorElement: <RouteError />,
     children: [
